@@ -105,6 +105,8 @@ async def async_setup_entry(
                     ]
                 )
                 continue
+            if snap.category_key == "RobotCleaner":
+                continue
             entities.extend(
                 [
                     NeakasaCleanButton(coordinator, device_info, iot_id),
