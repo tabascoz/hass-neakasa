@@ -144,25 +144,6 @@ PETFEEDER_EXPECTED_KEYS: tuple[str, ...] = (
     "NetWorkStatus",
 )
 
-ROBOTCLEANER_EXPECTED_KEYS: tuple[str, ...] = (
-    "WorkMode",
-    "PauseSwitch",
-    "WindPower",
-    "BatteryState",
-    "CleanAreas",
-    "CleanRunTime",
-    "TotalCleanAreas",
-    "TotalCleanTimes",
-    "RunTimes",
-    "FilterTime",
-    "MainBrushTime",
-    "SideBrushTime",
-    "LedSwitch",
-    "Quiet",
-    "MACAddress",
-    "WiFI_RSSI",
-)
-
 _missing_keys_logged: set[str] = set()
 _clean_cfg_warnings_logged: set[str] = set()
 
@@ -265,23 +246,6 @@ class NeakasaDeviceSnapshot:
     meals_today: int | None = None
     meal_times: tuple[int, ...] = ()
     device_serial: str = ""
-    # RobotCleaner (Neabot Q11) fields — unused by CatLitter / petFeeder devices.
-    work_mode: int | None = None
-    pause_switch: bool = False
-    wind_power: int = 1
-    clean_area: float | None = None
-    clean_time_minutes: int | None = None
-    total_clean_area: float | None = None
-    total_clean_time_minutes: int | None = None
-    sweeping_times: int | None = None
-    filter_used_minutes: int | None = None
-    main_brush_used_minutes: int | None = None
-    side_brush_used_minutes: int | None = None
-    mac_address: str | None = None
-    led_switch: bool = False
-    quiet_mode: bool = False
-    nickname: str | None = None
-    model_name: str | None = None
 
     def _resolved_name(self) -> tuple[str, str]:
         """
@@ -398,26 +362,6 @@ def _optional_int(value: Any) -> int | None:
         return int(value)
     except (TypeError, ValueError):
         return None
-
-
-def _optional_number(value: Any) -> int | float | None:
-    """Return an int or float when the machine answered with a numeric value."""
-    if value is None or isinstance(value, bool):
-        return None
-    if isinstance(value, int):
-        return value
-    try:
-        return float(value)
-    except (TypeError, ValueError):
-        return None
-
-
-def _optional_minutes(value: Any) -> int | None:
-    """Convert a wire duration in seconds to rounded minutes when present."""
-    seconds = _optional_number(value)
-    if seconds is None:
-        return None
-    return round(seconds / 60)
 
 
 def _state_age(ts: Any) -> tuple[str | None, int | None]:
@@ -579,8 +523,6 @@ def _build_device_snapshot(
     label: str = "",
     live: Any = None,
     live_asked_at: str | None = None,
-    nickname: str | None = None,
-    model_name: str | None = None,
 ) -> NeakasaDeviceSnapshot:
     """Build a :class:`NeakasaDeviceSnapshot` without crashing on missing keys."""
     if not isinstance(devicedata, dict):
@@ -602,17 +544,6 @@ def _build_device_snapshot(
             records,
             live,
             live_asked_at,
-        )
-
-    if category_key == "RobotCleaner":
-        return _build_robot_cleaner_snapshot(
-            iot_id,
-            device_name,
-            devicedata,
-            product_key,
-            label,
-            nickname=nickname,
-            model_name=model_name,
         )
 
     sand = _property_value(devicedata, "Sand", {})
@@ -831,86 +762,6 @@ def _build_pet_feeder_snapshot(
     )
 
 
-def _build_robot_cleaner_snapshot(
-    iot_id: str,
-    device_name: str,
-    devicedata: dict[str, Any],
-    product_key: str,
-    label: str,
-    *,
-    nickname: str | None = None,
-    model_name: str | None = None,
-) -> NeakasaDeviceSnapshot:
-    """Build a snapshot for a robot vacuum (categoryKey ``RobotCleaner``)."""
-    _log_missing_property_keys(iot_id, devicedata, ROBOTCLEANER_EXPECTED_KEYS)
-    network = _property_value(devicedata, "NetWorkStatus", {})
-    if not isinstance(network, dict):
-        network = {}
-
-    wifi_raw = _property_value(devicedata, "WiFI_RSSI")
-    if wifi_raw in (None, 0):
-        wifi_raw = network.get("WiFi_RSSI", 0)
-
-    mac_raw = _property_value(devicedata, "MACAddress")
-    product_model = _property_value(devicedata, "productModel")
-    resolved_model = model_name or (
-        str(product_model) if product_model is not None else None
-    )
-    resolved_nickname = nickname or label or None
-
-    return NeakasaDeviceSnapshot(
-        iot_id=iot_id,
-        device_name=device_name,
-        category_key="RobotCleaner",
-        product_key=product_key,
-        label=label,
-        bin_full=False,
-        clean_cfg={},
-        sand_level_state=0,
-        sand_level_percent=0,
-        bucket_status=0,
-        room_of_bin=0,
-        young_cat_mode=False,
-        child_lock=False,
-        auto_bury=False,
-        auto_level=False,
-        silent_mode=False,
-        wifi_rssi=_to_int(wifi_raw, 0),
-        auto_force_init=False,
-        b_intrpt_range_det=False,
-        stay_time=0,
-        last_use=0,
-        battery_percent=_optional_int(_property_value(devicedata, "BatteryState")),
-        device_serial=device_name,
-        work_mode=_optional_int(_property_value(devicedata, "WorkMode")),
-        pause_switch=_to_int(_property_value(devicedata, "PauseSwitch", 0)) == 1,
-        wind_power=_to_int(_property_value(devicedata, "WindPower"), 1),
-        clean_area=_optional_number(_property_value(devicedata, "CleanAreas")),
-        clean_time_minutes=_optional_minutes(
-            _property_value(devicedata, "CleanRunTime")
-        ),
-        total_clean_area=_optional_number(
-            _property_value(devicedata, "TotalCleanAreas")
-        ),
-        total_clean_time_minutes=_optional_minutes(
-            _property_value(devicedata, "TotalCleanTimes")
-        ),
-        sweeping_times=_optional_int(_property_value(devicedata, "RunTimes")),
-        filter_used_minutes=_optional_int(_property_value(devicedata, "FilterTime")),
-        main_brush_used_minutes=_optional_int(
-            _property_value(devicedata, "MainBrushTime")
-        ),
-        side_brush_used_minutes=_optional_int(
-            _property_value(devicedata, "SideBrushTime")
-        ),
-        mac_address=str(mac_raw) if mac_raw is not None else None,
-        led_switch=_to_int(_property_value(devicedata, "LedSwitch", 0)) == 1,
-        quiet_mode=_to_int(_property_value(devicedata, "Quiet", 0)) == 1,
-        nickname=resolved_nickname,
-        model_name=resolved_model,
-    )
-
-
 class NeakasaCoordinator(DataUpdateCoordinator[NeakasaPayload]):
     """Coordinator that fetches all Neakasa devices under one account."""
 
@@ -933,10 +784,6 @@ class NeakasaCoordinator(DataUpdateCoordinator[NeakasaPayload]):
         "last_water_bin_clean": "lastWaterBinCleanTime",
         "last_food_bin_clean": "lastFoodBinCleanTime",
         "dnd_cfg": "DND_Mode",
-        "pause_switch": "PauseSwitch",
-        "wind_power": "WindPower",
-        "led_switch": "LedSwitch",
-        "quiet_mode": "Quiet",
     }
 
     # A nested config object is replaced as a whole by the gateway, so a setting
@@ -1004,11 +851,6 @@ class NeakasaCoordinator(DataUpdateCoordinator[NeakasaPayload]):
             "wash_bowl": "deepWashing",
             "display_animation": "ledScreenDisplay",
         },
-        "RobotCleaner": {
-            "clean": "clean_now",
-            "go_home": "go_home",
-            "locate": "find_me",
-        },
     }
 
     def __init__(self, hass: HomeAssistant, config_entry: ConfigEntry) -> None:
@@ -1023,7 +865,6 @@ class NeakasaCoordinator(DataUpdateCoordinator[NeakasaPayload]):
         self._last_use_dates: dict[str, int] = {}
         self._device_names: dict[str, str] = {}
         self._device_meta: dict[str, dict[str, str]] = {}
-        self._device_extra_meta: dict[str, dict[str, str]] = {}
         self._device_ids: list[str] = []
         self._account_devices: list[dict[str, Any]] = []
         self._devices_cache = ValueCacher(
@@ -1248,12 +1089,11 @@ class NeakasaCoordinator(DataUpdateCoordinator[NeakasaPayload]):
             devicedata = await self._get_properties(iot_id, client)
             if not isinstance(devicedata, dict):
                 devicedata = {}
-            if snap.category_key == "petFeeder":
-                expected = PETFEEDER_EXPECTED_KEYS
-            elif snap.category_key == "RobotCleaner":
-                expected = ROBOTCLEANER_EXPECTED_KEYS
-            else:
-                expected = CATLITTER_EXPECTED_KEYS
+            expected = (
+                CATLITTER_EXPECTED_KEYS
+                if snap.category_key != "petFeeder"
+                else PETFEEDER_EXPECTED_KEYS
+            )
             missing = [key for key in expected if key not in devicedata]
             label = device_label(iot_id)
             devices[label] = {
@@ -1352,17 +1192,13 @@ class NeakasaCoordinator(DataUpdateCoordinator[NeakasaPayload]):
             snap.default_water_ratio = ratio
 
     async def invoke_service(self, iot_id: str, service: str) -> None:
-        """Invoke a device service (clean, level, go_home, or locate)."""
+        """Invoke a device service (clean or level)."""
         client = await self._get_client()
         match service:
             case "clean":
                 await client.clean_now(iot_id)
             case "level":
                 await client.sand_leveling(iot_id)
-            case "go_home":
-                await client.go_home(iot_id)
-            case "locate":
-                await client.find_me(iot_id)
             case _:
                 msg = f"Unknown service: {service}"
                 raise ValueError(msg)
@@ -1769,10 +1605,6 @@ class NeakasaCoordinator(DataUpdateCoordinator[NeakasaPayload]):
                     "product_key": d.get("productKey", ""),
                     "label": d.get("nickName", ""),
                 }
-                self._device_extra_meta[iot_id] = {
-                    "nickname": d.get("nickName") or d.get("identityAlias") or "",
-                    "model_name": d.get("productName") or d.get("productModel") or "",
-                }
                 matched.append(d)
         return matched
 
@@ -1936,7 +1768,6 @@ class NeakasaCoordinator(DataUpdateCoordinator[NeakasaPayload]):
             # An unknown product is read for its properties only: asking its
             # records would be a call whose answer nobody can interpret.
             device_name = await self._get_device_name(iot_id)
-            extra = self._device_extra_meta.get(iot_id, {})
             self._mark_state_changed(iot_id, devicedata, {})
             return _build_device_snapshot(
                 iot_id,
@@ -1947,8 +1778,6 @@ class NeakasaCoordinator(DataUpdateCoordinator[NeakasaPayload]):
                 category_key=category_key,
                 product_key=meta.get("product_key", ""),
                 label=meta.get("label", ""),
-                nickname=extra.get("nickname") or None,
-                model_name=extra.get("model_name") or None,
             )
 
         live: dict[str, Any] = {}

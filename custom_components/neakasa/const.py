@@ -19,9 +19,7 @@ CLIENT_TIMEOUT = ClientTimeout(total=30, connect=10)
 AES_KEY_DEFAULT = b"3J74PRUE5TKPJP32"
 AES_IV_DEFAULT = b"QB8GC2X6WK39FF93"
 
-SUPPORTED_CATEGORY_KEYS: frozenset[str] = frozenset(
-    {"CatLitter", "petFeeder", "RobotCleaner"}
-)
+SUPPORTED_CATEGORY_KEYS: frozenset[str] = frozenset({"CatLitter", "petFeeder"})
 
 # The options this integration offers, named in one place so the settings form and
 # the config-entry migration cannot drift apart. A settings step that is removed
@@ -65,11 +63,5 @@ DESICCANT_DAYS_MAX = 60
 # The text the front display shows when the machine is idle. The definition
 # allows 50 characters.
 DISPLAY_PARAM_MAX_CHARS = 50
-
-# Neabot Q11 robot vacuum consumable life budgets in minutes and fan speeds.
-VACUUM_FILTER_LIFE_MINUTES = 9000
-VACUUM_MAIN_BRUSH_LIFE_MINUTES = 18000
-VACUUM_SIDE_BRUSH_LIFE_MINUTES = 12000
-VACUUM_FAN_SPEEDS: tuple[str, ...] = ("Quiet", "Standard", "Strong", "Super")
 
 LOGGER = _LOGGER = logging.getLogger(__package__)
