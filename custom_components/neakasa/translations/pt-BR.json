@@ -249,39 +249,6 @@
                     "charging": "Carregando",
                     "in_use": "Em uso"
                 }
-            },
-            "clean_area": {
-                "name": "Área limpa"
-            },
-            "clean_time": {
-                "name": "Tempo de limpeza"
-            },
-            "total_clean_areas": {
-                "name": "Área total limpa"
-            },
-            "total_clean_times": {
-                "name": "Tempo total de limpeza"
-            },
-            "sweeping_times": {
-                "name": "Ciclos de limpeza"
-            },
-            "filter_time": {
-                "name": "Vida útil do filtro"
-            },
-            "main_brush_time": {
-                "name": "Vida útil da escova principal"
-            },
-            "side_brush_time": {
-                "name": "Vida útil da escova lateral"
-            },
-            "mac_address": {
-                "name": "Endereço MAC"
-            },
-            "nickname": {
-                "name": "Apelido"
-            },
-            "model": {
-                "name": "Modelo"
             }
         },
         "switch": {
@@ -320,12 +287,6 @@
             },
             "do_not_disturb": {
                 "name": "Não incomodar"
-            },
-            "led_switch": {
-                "name": "Interruptor LED"
-            },
-            "quiet_mode": {
-                "name": "Modo silencioso do aspirador"
             }
         },
         "select": {
@@ -336,11 +297,6 @@
         "text": {
             "display_custom_message": {
                 "name": "Mensagem personalizada na tela"
-            }
-        },
-        "vacuum": {
-            "vacuum": {
-                "name": "Aspirador"
             }
         }
     }

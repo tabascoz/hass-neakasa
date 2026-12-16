@@ -37,7 +37,6 @@ PLATFORMS: list[Platform] = [
     Platform.NUMBER,
     Platform.SELECT,
     Platform.TEXT,
-    Platform.VACUUM,
 ]
 
 

@@ -36,11 +36,10 @@ This custom integration lets you control and monitor Neakasa devices from Home A
 |------------------|-----------------|---------------------------------|
 | **Neakasa M1**   | Cat Litter Box  | Full                            |
 | **Neakasa Riko** | Wet Meal Feeder | Full (read + write) – `v1.5.0`  |
-| **Neabot Q11**   | Robot Vacuum    | Full (read + write)             |
 
-Devices are matched by the category the cloud reports (`CatLitter`, `petFeeder`, `RobotCleaner`), so
-Riko and robot vacuum variants in those categories are handled the same way as the units this
-integration was developed against.
+Devices are matched by the category the cloud reports (`CatLitter`, `petFeeder`), so
+Riko variants in that category are handled the same way as the unit this integration
+was developed against.
 
 > **Honest reporting:**  
 > A few Riko controls were named by the machine's own definition but never answered
@@ -203,42 +202,6 @@ If you installed a beta, some of this you already have.
 | Unstoppable cycle  | Yes                |                       |
 | Kitten mode        | No                 | Rare edge case        |
 | Automatic recovery | No                 | Potentially dangerous |
-
----
-
-## Neabot Q11 (Robot Vacuum) Entities
-
-### Vacuum
-
-| Entity | Actions                                                   | Enabled by default |
-|--------|-----------------------------------------------------------|--------------------|
-| Vacuum | Start, Pause, Stop, Return to Base, Set Fan Speed, Locate | Yes                |
-
-### Sensors
-
-| Sensor            | Unit | Example Value | Enabled by default |
-|-------------------|------|---------------|--------------------|
-| Battery           | %    | 100 %         | Yes                |
-| Clean area        | m²   | 15 m²         | Yes                |
-| Clean time        | min  | 20 min        | Yes                |
-| Total clean area  | m²   | 150 m²        | Yes                |
-| Total clean time  | min  | 400 min       | Yes                |
-| Sweeping times    | —    | 15            | Yes                |
-| Filter life       | h    | 140 h         | Yes                |
-| Main brush life   | h    | 290 h         | Yes                |
-| Side brush life   | h    | 190 h         | Yes                |
-| MAC Address       | —    | AA:BB:CC:...  | Yes                |
-| Nickname          | —    | Sweeper       | Yes                |
-| Model             | —    | Neabot - Q11  | Yes                |
-| Device label      | —    | Sweeper       | Yes                |
-| WiFi RSSI         | dB   | -60 dB        | No                 |
-
-### Switches
-
-| Switch     | Enabled by default |
-|------------|--------------------|
-| LED switch | Yes                |
-| Quiet mode | Yes                |
 
 ---
 
