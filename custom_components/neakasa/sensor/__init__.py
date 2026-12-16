@@ -21,11 +21,14 @@ from .bin_state import NeakasaBinStateSensor
 from .bowl_weight import NeakasaBowlWeightSensor
 from .bucket_status import NeakasaBucketStatusSensor
 from .cat_weight import NeakasaCatWeightSensor
+from .clean_area import NeakasaCleanAreaSensor
+from .clean_time import NeakasaCleanTimeSensor
 from .cloud_session import NeakasaCloudSessionStatusSensor
 from .deep_clean_state import NeakasaDeepCleanStateSensor
 from .desiccant_days_left import NeakasaDesiccantDaysLeftSensor
 from .device_serial import NeakasaDeviceSerialSensor
 from .device_status import NeakasaDeviceStatusSensor
+from .filter_time import NeakasaFilterTimeSensor
 from .firmware_version import NeakasaFirmwareVersionSensor
 from .food_intake_today import NeakasaFoodIntakeTodaySensor
 from .food_intake_today_liquid import NeakasaFoodIntakeTodayLiquidSensor
@@ -35,9 +38,17 @@ from .label import NeakasaLabelSensor
 from .last_bin_clean_food import NeakasaFoodBinCleanSensor
 from .last_bin_clean_water import NeakasaWaterBinCleanSensor
 from .last_usage import NeakasaLastUsageSensor
+from .mac_address import NeakasaMacAddressSensor
+from .main_brush_time import NeakasaMainBrushTimeSensor
+from .model import NeakasaModelSensor
+from .nickname import NeakasaNicknameSensor
 from .sand_level_state import NeakasaSandLevelStateSensor
 from .sand_percent import NeakasaSandPercentSensor
+from .side_brush_time import NeakasaSideBrushTimeSensor
 from .stay_time import NeakasaStayTimeSensor
+from .sweeping_times import NeakasaSweepingTimesSensor
+from .total_clean_areas import NeakasaTotalCleanAreasSensor
+from .total_clean_times import NeakasaTotalCleanTimesSensor
 from .water_level import NeakasaWaterLevelSensor
 from .wifi_rssi import NeakasaWifiRssiSensor
 
@@ -114,6 +125,25 @@ async def async_setup_entry(
                         ),
                         NeakasaWaterBinCleanSensor(coordinator, device_info, iot_id),
                         NeakasaFoodBinCleanSensor(coordinator, device_info, iot_id),
+                    ]
+                )
+                continue
+            if snap.category_key == "RobotCleaner":
+                entities.extend(
+                    [
+                        NeakasaBatterySensor(coordinator, device_info, iot_id),
+                        NeakasaCleanAreaSensor(coordinator, device_info, iot_id),
+                        NeakasaCleanTimeSensor(coordinator, device_info, iot_id),
+                        NeakasaTotalCleanAreasSensor(coordinator, device_info, iot_id),
+                        NeakasaTotalCleanTimesSensor(coordinator, device_info, iot_id),
+                        NeakasaSweepingTimesSensor(coordinator, device_info, iot_id),
+                        NeakasaFilterTimeSensor(coordinator, device_info, iot_id),
+                        NeakasaMainBrushTimeSensor(coordinator, device_info, iot_id),
+                        NeakasaSideBrushTimeSensor(coordinator, device_info, iot_id),
+                        NeakasaMacAddressSensor(coordinator, device_info, iot_id),
+                        NeakasaNicknameSensor(coordinator, device_info, iot_id),
+                        NeakasaModelSensor(coordinator, device_info, iot_id),
+                        NeakasaWifiRssiSensor(coordinator, device_info, iot_id),
                     ]
                 )
                 continue

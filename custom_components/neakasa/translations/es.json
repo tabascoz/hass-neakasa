@@ -249,6 +249,39 @@
                     "charging": "Cargando",
                     "in_use": "En uso"
                 }
+            },
+            "clean_area": {
+                "name": "Área limpiada"
+            },
+            "clean_time": {
+                "name": "Tiempo de limpieza"
+            },
+            "total_clean_areas": {
+                "name": "Área total limpiada"
+            },
+            "total_clean_times": {
+                "name": "Tiempo total de limpieza"
+            },
+            "sweeping_times": {
+                "name": "Ciclos de limpieza"
+            },
+            "filter_time": {
+                "name": "Vida útil del filtro"
+            },
+            "main_brush_time": {
+                "name": "Vida útil del cepillo principal"
+            },
+            "side_brush_time": {
+                "name": "Vida útil del cepillo lateral"
+            },
+            "mac_address": {
+                "name": "Dirección MAC"
+            },
+            "nickname": {
+                "name": "Apodo"
+            },
+            "model": {
+                "name": "Modelo"
             }
         },
         "switch": {
@@ -287,6 +320,12 @@
             },
             "do_not_disturb": {
                 "name": "No molestar"
+            },
+            "led_switch": {
+                "name": "Interruptor LED"
+            },
+            "quiet_mode": {
+                "name": "Modo silencioso"
             }
         },
         "select": {
@@ -297,6 +336,11 @@
         "text": {
             "display_custom_message": {
                 "name": "Mensaje personalizado en pantalla de reposo"
+            }
+        },
+        "vacuum": {
+            "vacuum": {
+                "name": "Aspiradora"
             }
         }
     }
