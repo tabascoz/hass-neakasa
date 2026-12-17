@@ -116,6 +116,9 @@
             },
             "bowl_in_place": {
                 "name": "Napf eingesetzt"
+            },
+            "problem": {
+                "name": "Problem"
             }
         },
         "sensor": {
@@ -291,6 +294,39 @@
             },
             "model": {
                 "name": "Modell"
+            },
+            "error": {
+                "name": "Fehler",
+                "state": {
+                    "no_error": "Kein Fehler",
+                    "tipped_over": "Gerät gekippt",
+                    "freshness_manager": "Frischemanagement",
+                    "region_locked": "Regionsperre",
+                    "grinder_missing": "Mahlwerk fehlt",
+                    "grinder_stalled": "Mahlwerk blockiert",
+                    "cover_missing": "Abdeckung fehlt",
+                    "food_jam": "Futterstau",
+                    "bowl_button": "Napftaste gedrückt",
+                    "cat_interference_food": "Katze beim Füttern gestört",
+                    "food_bowl_missing": "Futternapf fehlt",
+                    "bowl_return_timeout": "Napfrückgabe über Zeit",
+                    "bowl_delivery_timeout": "Napfgabe über Zeit",
+                    "battery_not_fitted": "Kein Akku eingesetzt",
+                    "power_lost": "Stromversorgung verloren",
+                    "battery_low": "Akku schwach",
+                    "battery_critical": "Akku kritisch",
+                    "low_water": "Wasserstand niedrig",
+                    "water_empty": "Wasser leer",
+                    "low_food": "Futterstand niedrig",
+                    "food_empty": "Futter leer",
+                    "over_weight": "Überlast",
+                    "scale_chip_fault": "Fehler am Wiegechip",
+                    "scale_sensor_fault": "Fehler am Wiegesensor",
+                    "cat_interference_weighing": "Katze beim Wiegen gestört",
+                    "spray_clogged": "Düse verstopft",
+                    "pump_open_circuit": "Stromkreis der Wasserpumpe offen",
+                    "cat_interference_water": "Katze beim Wasserspenden gestört"
+                }
             }
         },
         "switch": {

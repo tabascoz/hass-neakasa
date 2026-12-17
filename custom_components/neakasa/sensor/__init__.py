@@ -28,6 +28,7 @@ from .deep_clean_state import NeakasaDeepCleanStateSensor
 from .desiccant_days_left import NeakasaDesiccantDaysLeftSensor
 from .device_serial import NeakasaDeviceSerialSensor
 from .device_status import NeakasaDeviceStatusSensor
+from .error import NeakasaErrorSensor
 from .filter_life_percent import NeakasaFilterLifePercentSensor
 from .filter_time import NeakasaFilterTimeSensor
 from .firmware_version import NeakasaFirmwareVersionSensor
@@ -112,6 +113,7 @@ async def async_setup_entry(
                         NeakasaBatteryStateSensor(coordinator, device_info, iot_id),
                         NeakasaWifiRssiSensor(coordinator, device_info, iot_id),
                         NeakasaDeviceStatusSensor(coordinator, device_info, iot_id),
+                        NeakasaErrorSensor(coordinator, device_info, iot_id),
                         NeakasaBowlWeightSensor(coordinator, device_info, iot_id),
                         NeakasaDeepCleanStateSensor(coordinator, device_info, iot_id),
                         NeakasaDesiccantDaysLeftSensor(

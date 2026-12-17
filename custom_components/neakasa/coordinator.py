@@ -1184,6 +1184,28 @@ class NeakasaCoordinator(DataUpdateCoordinator[NeakasaPayload]):
             snap.device_state_ts,
         )
 
+    def error_evidence(self, iot_id: str) -> dict[str, Any]:
+        """
+        Return the fault code the machine states, beside the moment it stated it.
+
+        The code is the second half of the same `deviceState` report the state
+        sensor reads, so the two cannot disagree: this unit carried 13 there - the
+        jammed grinder it posted at 2026-11-28T23:58:17Z - and carried 0 again
+        while it prepared its next meal, so the number is the fault held at that
+        key's own stamp rather than the last one ever reported.
+        """
+        snap = self.device_snapshot(iot_id)
+        if snap is None:
+            return {}
+        return _state_evidence(
+            {
+                "error_code": snap.device_state_param,
+                "state_value": snap.device_state,
+            },
+            "error",
+            snap.device_state_ts,
+        )
+
     def deep_clean_evidence(self, iot_id: str) -> dict[str, Any]:
         """Return the wash state the machine states, and when it stated it."""
         snap = self.device_snapshot(iot_id)

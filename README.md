@@ -79,6 +79,10 @@ If you installed a beta, some of this you already have.
 - Better privacy: account and device identifiers are replaced by hashes in log lines.
 - Device-state entities (**Device status**, **Serving food**, **Bowl in place**,
   **Battery state**) publish the state beside the moment the machine stated it.
+- **Error** names the fault the feeder says it is holding — the app's "Food Jam"
+  arrives as `food_jam` — and **Problem** is the same answer reduced to on/off for
+  automations. Both read the state report the entry already polls, so neither
+  costs an extra cloud call.
 
 ---
 
@@ -103,6 +107,8 @@ If you installed a beta, some of this you already have.
 | Sensor        | Water level             | Tank state                                     |
 | Sensor        | Bowl weight             | Current contents (tare subtracted) + live reading |
 | Sensor        | Device status           | Operating state (idle, preparing, dispensing…) |
+| Sensor        | Error                   | The fault the machine states it holds          |
+| Binary sensor | Problem                 | True while the machine states any fault        |
 | Binary sensor | Serving food            | True while preparing or dispensing a meal      |
 | Binary sensor | Bowl in place           | Whether the bowl is on the scale               |
 | Binary sensor | Cover missing           | True when the feeder's lid/cover is absent   |
@@ -116,6 +122,12 @@ If you installed a beta, some of this you already have.
 | Sensor        | Water tank last cleaned | The cleaning mark the machine holds            |
 | Sensor        | Food bin last cleaned   | The same mark for the food bin                 |
 | Sensor        | Cloud session status    | Whether this account's session is still ours   |
+
+> **Faults are published for the feeder only.** The feeder states the fault it is
+> holding inside the same report that states its operating state, measured on
+> 2026-11-28. The litter box keeps a different list of fault codes, and the state it
+> answers with carries no fault key at all, so nothing is shown there rather than
+> guessed at.
 
 > **Account-level, not device-level:** **Cloud session status** and **Refresh data now**
 > describe the account, so they exist once per configured account — including an account
