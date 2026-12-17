@@ -116,6 +116,9 @@
             },
             "bowl_in_place": {
                 "name": "Tigela no lugar"
+            },
+            "problem": {
+                "name": "Problema"
             }
         },
         "sensor": {
@@ -282,6 +285,39 @@
             },
             "model": {
                 "name": "Modelo"
+            },
+            "error": {
+                "name": "Erro",
+                "state": {
+                    "no_error": "Sem erro",
+                    "tipped_over": "Aparelho tombado",
+                    "freshness_manager": "Gestão de frescor",
+                    "region_locked": "Região bloqueada",
+                    "grinder_missing": "Moedor ausente",
+                    "grinder_stalled": "Moedor travado",
+                    "cover_missing": "Tampa ausente",
+                    "food_jam": "Ração entalada",
+                    "bowl_button": "Botão da tigela pressionado",
+                    "cat_interference_food": "Gato interferiu na distribuição de ração",
+                    "food_bowl_missing": "Tigela de ração ausente",
+                    "bowl_return_timeout": "Tempo esgotado ao recolher a tigela",
+                    "bowl_delivery_timeout": "Tempo esgotado ao liberar a tigela",
+                    "battery_not_fitted": "Bateria não instalada",
+                    "power_lost": "Alimentação perdida",
+                    "battery_low": "Bateria fraca",
+                    "battery_critical": "Bateria crítica",
+                    "low_water": "Nível de água baixo",
+                    "water_empty": "Sem água",
+                    "low_food": "Nível de ração baixo",
+                    "food_empty": "Sem ração",
+                    "over_weight": "Peso excessivo",
+                    "scale_chip_fault": "Falha no chip de pesagem",
+                    "scale_sensor_fault": "Falha no sensor de pesagem",
+                    "cat_interference_weighing": "Gato interferiu na pesagem",
+                    "spray_clogged": "Bico aspersor entupido",
+                    "pump_open_circuit": "Circuito da bomba de água aberto",
+                    "cat_interference_water": "Gato interferiu na adição de água"
+                }
             }
         },
         "switch": {

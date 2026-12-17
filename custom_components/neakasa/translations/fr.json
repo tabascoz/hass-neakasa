@@ -116,6 +116,9 @@
             },
             "bowl_in_place": {
                 "name": "Bol en place"
+            },
+            "problem": {
+                "name": "Problème"
             }
         },
         "sensor": {
@@ -282,6 +285,39 @@
             },
             "model": {
                 "name": "Modèle"
+            },
+            "error": {
+                "name": "Erreur",
+                "state": {
+                    "no_error": "Aucune erreur",
+                    "tipped_over": "Appareil renversé",
+                    "freshness_manager": "Gestion de la fraîcheur",
+                    "region_locked": "Région verrouillée",
+                    "grinder_missing": "Broyeur absent",
+                    "grinder_stalled": "Broyeur bloqué",
+                    "cover_missing": "Couvercle absent",
+                    "food_jam": "Nourriture coincée",
+                    "bowl_button": "Bouton du bol appuyé",
+                    "cat_interference_food": "Chat détecté pendant la distribution",
+                    "food_bowl_missing": "Bol de nourriture absent",
+                    "bowl_return_timeout": "Délai dépassé au retrait du bol",
+                    "bowl_delivery_timeout": "Délai dépassé à la sortie du bol",
+                    "battery_not_fitted": "Batterie non installée",
+                    "power_lost": "Alimentation perdue",
+                    "battery_low": "Batterie faible",
+                    "battery_critical": "Batterie critique",
+                    "low_water": "Niveau d'eau bas",
+                    "water_empty": "Réservoir d'eau vide",
+                    "low_food": "Niveau de nourriture bas",
+                    "food_empty": "Réservoir de nourriture vide",
+                    "over_weight": "Surcharge",
+                    "scale_chip_fault": "Défaut de la puce de pesée",
+                    "scale_sensor_fault": "Défaut du capteur de pesée",
+                    "cat_interference_weighing": "Chat détecté pendant la pesée",
+                    "spray_clogged": "Buse bouchée",
+                    "pump_open_circuit": "Circuit de la pompe ouvert",
+                    "cat_interference_water": "Chat détecté pendant l'ajout d'eau"
+                }
             }
         },
         "switch": {

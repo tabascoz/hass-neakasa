@@ -18,6 +18,7 @@ from ..const import DOMAIN
 from .bin_full import NeakasaBinFullBinarySensor
 from .bowl_in_place import NeakasaBowlInPlaceBinarySensor
 from .cover_absent import NeakasaCoverAbsentBinarySensor
+from .problem import NeakasaProblemBinarySensor
 from .serving_food import NeakasaServingFoodBinarySensor
 
 
@@ -57,6 +58,7 @@ async def async_setup_entry(
                         NeakasaServingFoodBinarySensor(
                             coordinator, device_info, iot_id
                         ),
+                        NeakasaProblemBinarySensor(coordinator, device_info, iot_id),
                     ]
                 )
                 continue

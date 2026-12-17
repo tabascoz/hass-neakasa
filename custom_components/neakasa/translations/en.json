@@ -116,6 +116,9 @@
             },
             "bowl_in_place": {
                 "name": "Bowl in place"
+            },
+            "problem": {
+                "name": "Problem"
             }
         },
         "sensor": {
@@ -282,6 +285,39 @@
             },
             "model": {
                 "name": "Model"
+            },
+            "error": {
+                "name": "Error",
+                "state": {
+                    "no_error": "No error",
+                    "tipped_over": "Machine tipped over",
+                    "freshness_manager": "Freshness management",
+                    "region_locked": "Region locked",
+                    "grinder_missing": "Grinder missing",
+                    "grinder_stalled": "Grinder stalled",
+                    "cover_missing": "Cover missing",
+                    "food_jam": "Food jam",
+                    "bowl_button": "Bowl button pressed",
+                    "cat_interference_food": "Cat interfered while dispensing",
+                    "food_bowl_missing": "Food bowl missing",
+                    "bowl_return_timeout": "Bowl return timed out",
+                    "bowl_delivery_timeout": "Bowl delivery timed out",
+                    "battery_not_fitted": "Battery not fitted",
+                    "power_lost": "Power lost",
+                    "battery_low": "Battery low",
+                    "battery_critical": "Battery critical",
+                    "low_water": "Low water",
+                    "water_empty": "Water empty",
+                    "low_food": "Low food",
+                    "food_empty": "Food empty",
+                    "over_weight": "Over weight",
+                    "scale_chip_fault": "Weighing chip fault",
+                    "scale_sensor_fault": "Weighing sensor fault",
+                    "cat_interference_weighing": "Cat interfered while weighing",
+                    "spray_clogged": "Spray nozzle clogged",
+                    "pump_open_circuit": "Water pump circuit open",
+                    "cat_interference_water": "Cat interfered while adding water"
+                }
             }
         },
         "switch": {

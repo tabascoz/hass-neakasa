@@ -116,6 +116,9 @@
             },
             "bowl_in_place": {
                 "name": "Cuenco en su sitio"
+            },
+            "problem": {
+                "name": "Problema"
             }
         },
         "sensor": {
@@ -282,6 +285,39 @@
             },
             "model": {
                 "name": "Modelo"
+            },
+            "error": {
+                "name": "Fallo",
+                "state": {
+                    "no_error": "Sin error",
+                    "tipped_over": "Máquina volcada",
+                    "freshness_manager": "Gestión de frescor",
+                    "region_locked": "Región bloqueada",
+                    "grinder_missing": "Molinillo ausente",
+                    "grinder_stalled": "Molinillo bloqueado",
+                    "cover_missing": "Tapa ausente",
+                    "food_jam": "Atasco de comida",
+                    "bowl_button": "Botón del cuenco pulsado",
+                    "cat_interference_food": "Gato interfirió al servir comida",
+                    "food_bowl_missing": "Cuenco de comida ausente",
+                    "bowl_return_timeout": "Tiempo agotado al recoger el cuenco",
+                    "bowl_delivery_timeout": "Tiempo agotado al servir el cuenco",
+                    "battery_not_fitted": "Batería no instalada",
+                    "power_lost": "Sin alimentación",
+                    "battery_low": "Batería baja",
+                    "battery_critical": "Batería crítica",
+                    "low_water": "Nivel bajo de agua",
+                    "water_empty": "Sin agua",
+                    "low_food": "Nivel bajo de comida",
+                    "food_empty": "Sin comida",
+                    "over_weight": "Sobrepeso",
+                    "scale_chip_fault": "Fallo en el chip de pesaje",
+                    "scale_sensor_fault": "Fallo en el sensor de pesaje",
+                    "cat_interference_weighing": "Gato interfirió al pesar",
+                    "spray_clogged": "Boquilla obstruida",
+                    "pump_open_circuit": "Circuito de la bomba abierto",
+                    "cat_interference_water": "Gato interfirió al añadir agua"
+                }
             }
         },
         "switch": {

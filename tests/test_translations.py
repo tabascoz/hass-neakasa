@@ -11,6 +11,10 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.neakasa.const import DOMAIN
 from custom_components.neakasa.coordinator import CLOUD_SESSION_OWNERS
+from custom_components.neakasa.feeder_faults import (
+    FEEDER_FAULT_CODES,
+    FEEDER_FAULT_OPTIONS,
+)
 
 TRANSLATIONS_DIR = Path("custom_components/neakasa/translations")
 
@@ -211,6 +215,31 @@ def test_the_session_states_are_labelled_in_every_language() -> None:
         assert entity["state_attributes"]["options"]["state"] == labels, (
             f"{name}: the picker and the state disagree"
         )
+
+
+def test_every_fault_the_table_can_publish_is_labelled() -> None:
+    """Every code the feeder table can name carries a label in every language.
+
+    The sensor publishes whatever `deviceState.param` states, so a code added to
+    the table without a label would reach the interface as its own slug. The
+    no-fault answer is checked with them because the sensor states that too.
+    """
+    assert sorted(FEEDER_FAULT_OPTIONS) == sorted(
+        ["no_error", *sorted(FEEDER_FAULT_CODES.values())]
+    ), "the published options and the code table differ"
+
+    for name in EXPECTED_FILES:
+        entity = _load_json(TRANSLATIONS_DIR / name)["entity"]["sensor"]["error"]
+        labels = entity["state"]
+        assert sorted(labels) == sorted(FEEDER_FAULT_OPTIONS), (
+            f"{name}: fault labels differ from what the sensor reports"
+        )
+        assert all(label.strip() for label in labels.values()), f"{name}: empty label"
+        assert entity["name"].strip(), f"{name}: the fault sensor is unnamed"
+        problem = _load_json(TRANSLATIONS_DIR / name)["entity"]["binary_sensor"][
+            "problem"
+        ]
+        assert problem["name"].strip(), f"{name}: the problem sensor is unnamed"
 
 
 async def test_every_option_the_form_offers_is_labelled(

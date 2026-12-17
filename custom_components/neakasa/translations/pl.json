@@ -116,6 +116,9 @@
             },
             "bowl_in_place": {
                 "name": "Miska na miejscu"
+            },
+            "problem": {
+                "name": "Problem"
             }
         },
         "sensor": {
@@ -282,6 +285,39 @@
             },
             "model": {
                 "name": "Model"
+            },
+            "error": {
+                "name": "Błąd",
+                "state": {
+                    "no_error": "Brak błędu",
+                    "tipped_over": "Urządzenie przewrócone",
+                    "freshness_manager": "Zarządzanie świeżością",
+                    "region_locked": "Blokada regionalna",
+                    "grinder_missing": "Brak młynka",
+                    "grinder_stalled": "Młynek zablokowany",
+                    "cover_missing": "Brak pokrywy",
+                    "food_jam": "Zablokowanie karmy",
+                    "bowl_button": "Przycisk miski wciśnięty",
+                    "cat_interference_food": "Kot przeszkodził w podawaniu karmy",
+                    "food_bowl_missing": "Brak miski na karmę",
+                    "bowl_return_timeout": "Przekroczono czas odłożenia miski",
+                    "bowl_delivery_timeout": "Przekroczono czas wydania miski",
+                    "battery_not_fitted": "Bateria niezamontowana",
+                    "power_lost": "Brak zasilania",
+                    "battery_low": "Niski poziom baterii",
+                    "battery_critical": "Krytyczny poziom baterii",
+                    "low_water": "Niski poziom wody",
+                    "water_empty": "Brak wody",
+                    "low_food": "Niski poziom karmy",
+                    "food_empty": "Brak karmy",
+                    "over_weight": "Przekroczona waga",
+                    "scale_chip_fault": "Uszkodzenie układu ważącego",
+                    "scale_sensor_fault": "Uszkodzenie czujnika wagi",
+                    "cat_interference_weighing": "Kot przeszkodził podczas ważenia",
+                    "spray_clogged": "Zatkana dysza",
+                    "pump_open_circuit": "Otwarty obwód pompy wody",
+                    "cat_interference_water": "Kot przeszkodził w dolewaniu wody"
+                }
             }
         },
         "switch": {

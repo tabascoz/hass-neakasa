@@ -18,6 +18,9 @@ from homeassistant.core import HomeAssistant
 from custom_components.neakasa.binary_sensor.bowl_in_place import (
     NeakasaBowlInPlaceBinarySensor,
 )
+from custom_components.neakasa.binary_sensor.problem import (
+    NeakasaProblemBinarySensor,
+)
 from custom_components.neakasa.binary_sensor.serving_food import (
     NeakasaServingFoodBinarySensor,
 )
@@ -77,6 +80,7 @@ from custom_components.neakasa.sensor.device_serial import NeakasaDeviceSerialSe
 from custom_components.neakasa.sensor.device_status import (
     NeakasaDeviceStatusSensor,
 )
+from custom_components.neakasa.sensor.error import NeakasaErrorSensor
 from custom_components.neakasa.sensor.firmware_version import (
     NeakasaFirmwareVersionSensor,
 )
@@ -551,6 +555,99 @@ def test_the_state_sensors_name_their_codes_as_the_definition_spells_them() -> N
     )
     bowl = NeakasaBowlInPlaceBinarySensor(_mock_coord(no_bowl), DEVICE_INFO, "riko-001")
     assert bowl.is_on is False
+
+
+def test_a_fault_the_machine_holds_is_named_and_flagged(
+    hass: HomeAssistant, mock_config_entry: MagicMock
+) -> None:
+    """The code inside the machine's own state key is the fault it is holding."""
+    props = copy.deepcopy(_answered())
+    # Measured on 2026-11-28T23:58:17Z, when a jammed grinder posted `ModuleErr`
+    # errCode 13 and moved this key's pair to state 3 carrying that code.
+    props["deviceState"] = {"time": 1795910297152, "value": {"param": 13, "state": 3}}
+    coordinator = _make_coordinator(hass, mock_config_entry, _snapshot(props))
+
+    error = NeakasaErrorSensor(coordinator, DEVICE_INFO, "riko-001")
+    assert error.native_value == "food_jam"
+    assert error.translation_key == "error"
+    assert error._attr_unique_id == "riko-001-error"
+
+    problem = NeakasaProblemBinarySensor(coordinator, DEVICE_INFO, "riko-001")
+    assert problem.is_on is True
+    assert problem._attr_unique_id == "riko-001-problem"
+
+    evidence = coordinator.error_evidence("riko-001")
+    assert evidence["error_code"] == 13
+    assert evidence["state_value"] == 3, "the fault row keeps the state it came with"
+    assert evidence["error_as_of"].startswith("2026-11-28T23:58")
+    assert error.extra_state_attributes == evidence
+    assert problem.extra_state_attributes == evidence
+
+    assert coordinator.error_evidence("absent") == {}
+
+
+def test_the_machines_own_no_fault_answer_and_a_code_no_one_named() -> None:
+    """0 is the answer the machine gives while holding nothing; other codes are not."""
+    idle = _mock_coord(_snapshot(_answered()))
+    assert NeakasaErrorSensor(idle, DEVICE_INFO, "riko-001").native_value == "no_error"
+    assert NeakasaProblemBinarySensor(idle, DEVICE_INFO, "riko-001").is_on is False
+
+    unnamed = _mock_coord(
+        _snapshot(
+            {
+                **_answered(),
+                "deviceState": {"time": 1, "value": {"param": 4000, "state": 4}},
+            }
+        )
+    )
+    assert NeakasaErrorSensor(unnamed, DEVICE_INFO, "riko-001").native_value == 4000, (
+        "a code the definition never spelled is not given an invented name"
+    )
+    assert NeakasaProblemBinarySensor(unnamed, DEVICE_INFO, "riko-001").is_on is True
+
+    stated_no_code = _mock_coord(
+        _snapshot({**_answered(), "deviceState": {"time": 1, "value": {"state": 0}}})
+    )
+    assert (
+        NeakasaErrorSensor(stated_no_code, DEVICE_INFO, "riko-001").native_value is None
+    )
+    assert (
+        NeakasaProblemBinarySensor(stated_no_code, DEVICE_INFO, "riko-001").is_on
+        is False
+    )
+
+    missing = _mock_coord(None)
+    assert NeakasaErrorSensor(missing, DEVICE_INFO, "riko-001").native_value is None
+    assert NeakasaProblemBinarySensor(missing, DEVICE_INFO, "riko-001").is_on is False
+
+
+def test_a_fault_is_read_from_the_code_alone_and_not_from_the_state() -> None:
+    """The state says what the machine is doing; the code says whether it is hurt."""
+    resting = _mock_coord(
+        _snapshot(
+            {
+                **_answered(),
+                "deviceState": {"time": 1, "value": {"param": 0, "state": 4}},
+            }
+        )
+    )
+    assert (
+        NeakasaErrorSensor(resting, DEVICE_INFO, "riko-001").native_value == "no_error"
+    )
+    assert NeakasaProblemBinarySensor(resting, DEVICE_INFO, "riko-001").is_on is False
+
+    paused = _mock_coord(
+        _snapshot(
+            {
+                **_answered(),
+                "deviceState": {"time": 1, "value": {"param": 70, "state": 3}},
+            }
+        )
+    )
+    assert NeakasaErrorSensor(paused, DEVICE_INFO, "riko-001").native_value == (
+        "spray_clogged"
+    )
+    assert NeakasaProblemBinarySensor(paused, DEVICE_INFO, "riko-001").is_on is True
 
 
 def test_read_only_sensors_show_what_the_machine_states() -> None:
