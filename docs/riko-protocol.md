@@ -50,14 +50,14 @@ Every key below is labelled by where the shape came from:
 | `pwrStatus` | `{batPercentage, batLevel, batVoltage, batTemp, pwrType, batStatus, batMsg}` | battery; observed `batPercentage`=90, `batLevel`=4, `batVoltage`=12159 mV, `batTemp`=25.0 °C, `batStatus`=2. The definition allows percentage 0–110 %, voltage 0–16000 mV, temperature −30…120 °C, and spells `batStatus` as an enum 不在位=0 battery not fitted, 充电中=1 being charged, 使用中=2 in use — only 2 has been answered here, so the other two names are the definition's; the key's own stamp (2026-10-27T00:56:40Z on this unit) is carried as `battery_as_of` and `battery_age_minutes` |
 | `bowlStatus` | `{bowlGram, curWeight, bBowlIn}` | the bowl on the scale: `curWeight` is **the weight the scale reports with the bowl on it** (observed 67; the definition allows −3000…3000), `bowlGram` is the bowl's own tare (observed 68; 0…500 g), `bBowlIn`=1 bowl present (the definition names 0 不在位 not in place and 1 在位 in place). What the bowl holds is `curWeight − bowlGram` clamped at zero (67 g on the scale against a 68 g tare is an empty bowl), which is what the sensor publishes; the raw reading, the tare and whether the bowl is in place travel with it as `scale_reading_g`, `bowl_tare_g` and `bowl_in_place`, and the bowl's presence is a control of its own. The wrapper's `time` is the moment the machine last reported this key, and that report repeats what the machine had stored rather than re-reading the scale: seven reads across 2026-10-27 show the stamp moving to 2026-10-27T00:56:40Z — the same stamp as `pwrStatus`, `foodLvl`, `waterLvl`, `NetWorkStatus`, `bCoverAbsent`, `childLockOnOff`, `leftDrierDays` and `deviceState`, one whole-property-set report — while the value stayed 67 g on the scale against a 68 g tare with about 22 g of food in the bowl and the app showing 22–23 g. Asking this key never refreshes the number: `get` is answered with "service not found" and the `/sys/…/thing/…` forms the product's definition names are 404 on this gateway. What does state a current weighing is the machine's own read command, `iotRead` with `readType` 2 (§Commands) — it replied 89.08 g and, fourteen seconds later, 89.1 g above a 68 g tare on the same day — and that reply is kept apart from this copy as `scale_live_g`, `scale_live_tare_g` and `scale_live_as_of`, so Home Assistant never passes a replay off as the present and never dresses the two answers up as one |
 | `bCoverAbsent` | int 0/1 | cover/lid state — **inverted**: `1` = in place, `0` = absent (verified against the device with its cover in place) |
-| `deviceState` | `{state, param}` | operating state machine (observed 0/0 on this unit throughout 2026-10-26 and 2026-10-27); the state codes and their names are the definition's enum — 空闲中=0 idle, 备餐中=1 preparing a meal, 出餐中=2 dispensing a meal, 挂起中=3 paused, 故障中=4 fault, 休眠中=5 sleeping, 新鲜度保护中=6 freshness protection, 深度清洁中=7 deep cleaning — and `param` is an int −100000…100000 named 参数 (a parameter), which this unit has only ever stated as 0. Unlike `bowlStatus`, this key **is re-pushed as the machine works**: this unit's copies were stamped 2026-10-26T11:05:05Z, then 2026-10-27T00:40:17Z, 2026-10-27T00:56:40Z and 2026-10-27T09:44:57Z in four reads of the same key, so the value is as fresh as the machine's last report of it — and Home Assistant carries that moment as `state_as_of` and `state_age_minutes` rather than presenting it as the present |
+| `deviceState` | `{state, param}` | operating state machine (observed 0/0 on this unit through 2026-10-26 and 2026-10-27, and 3/13 under a held jam on 2026-11-28); the state codes and their names are the definition's enum — 空闲中=0 idle, 备餐中=1 preparing a meal, 出餐中=2 dispensing a meal, 挂起中=3 paused, 故障中=4 fault, 休眠中=5 sleeping, 新鲜度保护中=6 freshness protection, 深度清洁中=7 deep cleaning — and `param` is an int −100000…100000 named 参数 (a parameter), which this unit stated as 0 until 2026-11-28, when it began carrying the fault code: at 2026-11-28T23:58:17Z the machine posted `ModuleErr` `errCode` 13 (a jammed grinder, its own text `FdStuck`) and stamped this key `{"param": 13, "state": 3}` 97 ms later, holding that pair across reads at 00:06:14Z and 00:07:36Z with the stamp unmoved. `param` came back to 0 by itself — the scan at 00:13:10Z stated `{"param": 0, "state": 1}` while the machine prepared its next meal — so the number states the fault held at that key's own moment and is not a latch of the last fault ever reported. Note the state it was carried under: 3 (paused), not 4 (fault). Unlike `bowlStatus`, this key **is re-pushed as the machine works**: this unit's copies were stamped 2026-10-26T11:05:05Z, then 2026-10-27T00:40:17Z, 2026-10-27T00:56:40Z and 2026-10-27T09:44:57Z in four reads of the same key, so the value is as fresh as the machine's last report of it — and Home Assistant carries that moment as `state_as_of` and `state_age_minutes` rather than presenting it as the present |
 | `drierEffeDays` | int (observed 40) | desiccant pack's effective days; the definition allows 1…60 |
 | `leftDrierDays` | int (observed 38) | desiccant days left; the definition allows 0…120 |
 | `drierResetTs` | str unix-seconds (observed `1792757949`) | the last desiccant change the machine recorded |
 | `lastWaterBinCleanTime` `[this unit]` | text ≤100 | when the water tank was last marked clean — answered on 2026-11-23, from the first press of the button that writes it: the machine kept the stamp it was handed and stated it back unchanged through the scans after, so the figure is what a press recorded rather than a cleaning the machine noticed on its own |
 | `lastFoodBinCleanTime` `[this unit]` | text ≤100 | when the food bin was last marked clean — answered on 2026-11-23, from the first press of the button that writes it: the machine kept the stamp it was handed and stated it back unchanged through the scans after, the same behaviour as the water tank key beside it |
 | `NetWorkStatus` | `{WiFi_RSSI, WiFi_Name, IP_Addr, MAC_Addr}` | same key as CatLitter → the existing RSSI sensor covers it |
-| `DeviceVer` | `{FW_Version, HW_Version, type, bRegionLock}` | observed `FW_Version`=`1.0.0-0033`, `HW_Version`=`1.00.01`; the definition caps each version string at 16 characters. `/thing/info/get` repeats the firmware under `firmwareVersion` |
+| `DeviceVer` | `{FW_Version, HW_Version, type, bRegionLock}` | observed `FW_Version`=`1.0.0-0033`, `HW_Version`=`1.00.01` on 2026-10-23 and read again as `1.0.1-0007` against the same hardware on 2026-11-29, so the firmware has moved under this unit mid-investigation; the definition caps each version string at 16 characters. `/thing/info/get` repeats the firmware under `firmwareVersion` |
 | `disconn` | `{lockCnt, rssi, disconnReason, reconnFailed, ts}` | connectivity record (observed `disconnReason`=200, `rssi`=-62) |
 | `timestamp` | str ms | device clock |
 | `timeZoneMsg` `[this unit]` | `{timeZoneID text ≤20, zone int −20…20, dst, year, dstStartTimeOne, dstEndTimeOne}` | the hour the panel draws: the zone handed over by the account and the summer rule that goes with it. Answered here as Madrid on 2026-11-23 and as Lisbon after that choice was made again; the definition carries it among the inputs of `set`, though nothing here has written it, and its `dst` is second-hand — see §The machine's own hour |
@@ -120,11 +120,17 @@ claimed for it.
 Two events are defined as well: `post` — whose method is
 `thing.event.property.post` and whose output list is the whole property set
 above, which is the channel the device reports live state over — and
-`ModuleErr{module, error, param, errCode}`. Asking that channel as readable
-history does not work: `/thing/events/get` returned only the one `ModuleErr`
-record on 2026-10-27 (`module: grinder`, `error: CoverLost`, `errCode: 12`),
-`/thing/properties/query` is 404 on this gateway, and the extended-property
-endpoint asks for a `dataKey` we have no name for. What does answer on request is
+`ModuleErr{module, error, param, errCode}`. What that channel answers is the
+**latest** fault rather than the one being held, and not a history either: it
+returned a single `ModuleErr` row on 2026-10-27 (`module: grinder`, `error: CoverLost`,
+`errCode: 12`) and a single row on 2026-11-29 (`module: grinder`, `error: FdStuck`,
+`errCode: 13`), the same one row whether asked bare or with a seven-day window and
+paging, and `/thing/event/get` with `identifier: ModuleErr` answers that row as
+`{eventCode, eventName, eventBody, eventType, timestamp}`. `/thing/event/ModuleErr/get`
+is 404 and `/thing/properties/query` is 404 on this gateway, and the extended-property
+endpoint asks for a `dataKey` we have no name for. The distinction is not academic: on
+2026-11-29 the litter box's own `Error` event answered a record stamped 2026-11-21 while
+the box was working normally. What states a **held** fault is `deviceState.param`. What does answer on request is
 the machine's own read command (`§Commands`, `iotRead`), whose reply is a
 separate claim from the property set — and it is the channel the mobile app's
 own code reads, whose model classes for the feeder are `data/model/food_machine/…`
@@ -272,8 +278,8 @@ Unique ids are `{iot_id}-{control}`.
 
 | Platform | Both categories | `petFeeder` (Riko) | `CatLitter` (M1) |
 |----------|-----------------|--------------------|------------------|
-| sensor | `label` | `food_level`, `water_level`, `battery`, `battery_state`, `device_status`, `deep_clean_state`, `wifi_rssi`, `bowl_weight`, `bowl_in_place` as a binary sensor, `desiccant_days_left`, `device_serial`, `firmware_version`, `food_intake_today`, `food_intake_today_solids`, `food_intake_today_liquid`, `last_bin_clean_water`, `last_bin_clean_food` | `sand_percent`, `wifi_rssi`, `stay_time`, `last_usage`, `bucket_status`, `sand_level_state`, `bin_state`, `cat_weight` per cat |
-| binary_sensor | — | `cover_absent`, `bowl_in_place`, `serving_food` | `bin_full` |
+| sensor | `label` | `food_level`, `water_level`, `battery`, `battery_state`, `device_status`, `error`, `deep_clean_state`, `wifi_rssi`, `bowl_weight`, `bowl_in_place` as a binary sensor, `desiccant_days_left`, `device_serial`, `firmware_version`, `food_intake_today`, `food_intake_today_solids`, `food_intake_today_liquid`, `last_bin_clean_water`, `last_bin_clean_food` | `sand_percent`, `wifi_rssi`, `stay_time`, `last_usage`, `bucket_status`, `sand_level_state`, `bin_state`, `cat_weight` per cat |
+| binary_sensor | — | `cover_absent`, `bowl_in_place`, `serving_food`, `problem` | `bin_full` |
 | button | — | `feed_now`, `reset_desiccant`, `reset_bowl_scale`, `calibrate_food_scale`, `mark_water_bin_clean`, `mark_food_bin_clean` | `clean`, `level` |
 | number | — | `food_grams`, `water_ratio`, `rehydration_minutes`, `desiccant_days`, `feed_sound_volume` | — |
 | switch | — | `feed_keep_as_new_defaults`, `fresh_meal_manager`, `display_standby`, `do_not_disturb` | `auto_clean`, `young_cat_mode`, `child_lock`, `auto_bury`, `auto_level`, `silent_mode`, `auto_recovery`, `unstoppable_cycle` |
@@ -489,6 +495,98 @@ difference between them is the whole reason the number was wrong:
   which matched our wall clock) — and `getVoltage` reads one channel's value.
   Only the weighing is read today; the others are recorded so a later release
   does not have to rediscover them.
+
+## What a held fault looks like (measured 2026-11-29)
+
+The machine states the fault it is holding in `deviceState.param`, the second half of
+the state key this integration already reads on every scan, and posts the same number on
+its `ModuleErr` event at the same moment — 97 ms apart on 2026-11-28. Nothing else
+answers it. While a jammed grinder was held, `foodLvl` still stated 2 (full), the
+machine's own `iotRead` readType 4 (粮仓状态) answered `{"curLv": 2, "curVal": 94,
+"displayLv": 2}`, and the account's device row carried no fault field at all beyond
+`status: 1` (online).
+
+The codes are the definition's `ModuleErr.errCode` enum for this product: **27 of them**.
+Only 13 has been answered by a unit here, so the other twenty-six meanings are what the
+definition says, not observations of this machine. The machine's own ASCII `error` text
+is known for two codes: 13 `FdStuck` (2026-11-28) and 12 `CoverLost` (2026-10-27).
+`errorBan` (错误屏蔽) mutes a code and `errPostDebug` reports one on demand; neither has
+been pressed here.
+
+| `errCode` | Definition name | Home Assistant slug |
+|---|---|---|
+| 0 | 机器倾倒 | `tipped_over` |
+| 1 | 新鲜度管理 | `freshness_manager` |
+| 7 | 锁区 | `region_locked` |
+| 10 | 磨头丢失 | `grinder_missing` |
+| 11 | 磨头堵转 | `grinder_stalled` |
+| 12 | 盖子丢失 | `cover_missing` |
+| **13** | **磨头卡粮 — observed** | **`food_jam`** |
+| 14 | 收碗按键 | `bowl_button` |
+| 15 | 猫咪干扰-出粮 | `cat_interference_food` |
+| 20 | 粮碗丢失 | `food_bowl_missing` |
+| 21 | 收碗超时 | `bowl_return_timeout` |
+| 22 | 出碗超时 | `bowl_delivery_timeout` |
+| 30 | 电池不在位 | `battery_not_fitted` |
+| 31 | 电源丢失 | `power_lost` |
+| 32 | 电量低 | `battery_low` |
+| 33 | 电量紧急 | `battery_critical` |
+| 40 | 缺水 | `low_water` |
+| 41 | 水空 | `water_empty` |
+| 50 | 缺粮 | `low_food` |
+| 51 | 粮空 | `food_empty` |
+| 60 | 超重 | `over_weight` |
+| 61 | 称重芯片故障 | `scale_chip_fault` |
+| 62 | 称重传感器故障 | `scale_sensor_fault` |
+| 63 | 猫咪干扰-称重 | `cat_interference_weighing` |
+| 70 | 喷头堵塞 | `spray_clogged` |
+| 71 | 水泵开路 | `pump_open_circuit` |
+| 72 | 猫咪干扰-出水 | `cat_interference_water` |
+
+70 喷头堵塞 is the "clogged water sprays" §Feeding already records from 2026-10-25, which
+independently confirms the table: the machine was seen reporting that code after water was
+sent as the ratio index rather than as grams.
+
+### These codes are the feeder's alone
+
+The litter box posts a different event, `Error{ErrorCode, subCode, param}`, whose
+`ErrorCode` enum is its own twelve. Seven numbers appear on both lists and **each means
+something else there**:
+
+| Code | Feeder (`ModuleErr.errCode`) | Litter box (`Error.ErrorCode`) |
+|---|---|---|
+| 0 | 机器倾倒 tipped over | 废物仓满 waste bin full |
+| 1 | 新鲜度管理 freshness management | 废物仓不在位 waste bin not fitted |
+| 7 | 锁区 region lock | 称重传感器出错 weighing chip error |
+| 10 | 磨头丢失 grinder missing | 沙仓电机堵转 sand-bin motor stalled |
+| 11 | 磨头堵转 grinder stalled | 废物仓仓门堵 waste-bin door blocked |
+| 12 | 盖子丢失 cover missing | 沙仓保护耳不在位 sand-bin latch not in place |
+| 13 | 磨头卡粮 **food jam** | 仓满倒挂 bin full, hung over |
+
+So the two lists must never be merged: `feeder_faults.py` keeps the feeder's table under a
+feeder-specific name, and the two entities below are registered for `petFeeder` only. The
+box's answered property set (29 keys, read 2026-11-29) carries none of `bError` (bool
+0 无错误 / 1 有错误), `errorRec`, `systemStatus`, `errcode`, `errExist` or `errBanBits`
+that its definition names, so nothing on it states a held fault today; the nearest thing
+to one is `bucketStatus` 7 = 故障中, which this unit has never answered.
+
+### What Home Assistant publishes from this (v1.6.0-beta1)
+
+`sensor.<device>_error` reads `deviceState.param` through that table: `no_error` when the
+machine states 0, the code's name for a listed code, and the bare number for a code the
+definition never spelled. `binary_sensor.<device>_problem` is the same report reduced to
+on/off, on for any code including an unnamed one, because a fault nobody named is still a
+fault. Both carry `error_code`, `state_value`, `error_as_of` and `error_age_minutes`, so a
+claim is read at the moment the machine made it, and a machine that states no `param`
+shows nothing. The event channel is deliberately not polled for this — it answers the
+latest fault, not the held one, which on 2026-11-21 left a week-old row standing on a
+working box.
+
+Neither entity costs a cloud call beyond the scan the entry already makes, so a fault
+arrives one scan late: measured at 22 s against the default 60 s interval, and never later
+than the interval. `device_status` keeps publishing the state as the definition names it,
+which is why 2026-11-28 reads **Paused** there while the jam sensor reads **Food jam** —
+the state says what the machine is doing and the code says why.
 
 ## The machine's own hour (measured 2026-11-23)
 
