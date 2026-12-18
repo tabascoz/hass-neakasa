@@ -115,19 +115,23 @@ class NeakasaVacuum(CoordinatorEntity[NeakasaCoordinator], StateVacuumEntity):
             await self.coordinator.invoke_service(self._iot_id, "clean")
         else:
             await self.coordinator.set_property(self._iot_id, "pause_switch", 0)
+        await self.coordinator.async_request_refresh()
 
     async def async_pause(self) -> None:
         """Pause cleaning."""
         await self.coordinator.set_property(self._iot_id, "pause_switch", 1)
+        await self.coordinator.async_request_refresh()
 
     async def async_stop(self, **kwargs: Any) -> None:  # noqa: ARG002
         """Stop cleaning and return to base."""
         await self.coordinator.set_property(self._iot_id, "pause_switch", 1)
         await self.coordinator.invoke_service(self._iot_id, "go_home")
+        await self.coordinator.async_request_refresh()
 
     async def async_return_to_base(self, **kwargs: Any) -> None:  # noqa: ARG002
         """Return the vacuum to its charging base."""
         await self.coordinator.invoke_service(self._iot_id, "go_home")
+        await self.coordinator.async_request_refresh()
 
     async def async_set_fan_speed(
         self,

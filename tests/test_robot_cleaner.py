@@ -93,6 +93,7 @@ def _mock_coord(snap: NeakasaDeviceSnapshot | None = None) -> MagicMock:
     coord.device_snapshot.return_value = snap
     coord.set_property = AsyncMock()
     coord.invoke_service = AsyncMock()
+    coord.async_request_refresh = AsyncMock()
     coord.state_fingerprint.return_value = "fp-1"
     return coord
 
