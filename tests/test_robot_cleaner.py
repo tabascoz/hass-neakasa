@@ -182,7 +182,7 @@ def test_vacuum_fan_speed() -> None:
     assert vacuum.fan_speed == "Super"
 
     coord.device_snapshot.return_value = _q11_snapshot(wind_power=99)
-    assert vacuum.fan_speed == "Standard"
+    assert vacuum.fan_speed is None
 
 
 async def test_vacuum_commands(hass: HomeAssistant) -> None:
@@ -463,7 +463,7 @@ async def test_api_go_home_and_find_me() -> None:
         side_effect=APIConnectionError("unsupported property")
     )
     await api.go_home("q11-001")
-    api._invoke_service.assert_awaited_with("q11-001", "chargeNow", {})
+    api._invoke_service.assert_awaited_with("q11-001", "chargeNow", {"bStartCharge": 1})
 
     api._invoke_service = AsyncMock(  # type: ignore[method-assign]
         side_effect=APIConnectionError("unsupported service")

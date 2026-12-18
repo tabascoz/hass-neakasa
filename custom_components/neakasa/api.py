@@ -16,6 +16,7 @@ from .api_encryption import APIEncryption
 from .const import _LOGGER, CLIENT_TIMEOUT
 from .iot_gateway import AliyunIoTClient, IoTConfig, IoTResponse
 from .log_redact import device_label, redact_text
+from .token_errors import is_expired_token
 
 if TYPE_CHECKING:
     from aiohttp import ClientSession
@@ -558,22 +559,6 @@ class NeakasaAPI:
         """Trigger sand leveling."""
         await self._invoke_service(iot_id, "sandLeveling", {"bStartLeveling": 1})
 
-    @staticmethod
-    def _is_auth_failure_message(err: BaseException) -> bool:
-        """Return whether an API error message indicates an expired session/token."""
-        lowered = str(err).lower()
-        return any(
-            phrase in lowered
-            for phrase in (
-                "session",
-                "expired",
-                "auth",
-                "tokeninvalid",
-                "token is abnormal",
-                "identityid is blank",
-            )
-        )
-
     async def go_home(self, iot_id: str) -> None:
         """Send a robot vacuum back to its charging base."""
         try:
@@ -581,7 +566,7 @@ class NeakasaAPI:
             await self.set_device_properties(iot_id, {"WorkMode": 13, "AppState": 1})
             return
         except APIConnectionError as exc:
-            if self._is_auth_failure_message(exc):
+            if is_expired_token(str(exc)):
                 raise
             _LOGGER.debug("Combined Return Home failed: %s", redact_text(exc))
 
@@ -589,11 +574,11 @@ class NeakasaAPI:
             try:
                 _LOGGER.debug("Trying service fallback: %s", srv)
                 await self._invoke_service(
-                    iot_id, srv, {"bStartCharge": 1} if "Charge" in srv else {}
+                    iot_id, srv, {"bStartCharge": 1} if "charge" in srv.lower() else {}
                 )
                 return
             except APIConnectionError as exc:
-                if self._is_auth_failure_message(exc):
+                if is_expired_token(str(exc)):
                     raise
                 continue
 
@@ -608,7 +593,7 @@ class NeakasaAPI:
             await self.set_device_properties(iot_id, {"FindRobot": 8})
             return
         except APIConnectionError as exc:
-            if self._is_auth_failure_message(exc):
+            if is_expired_token(str(exc)):
                 raise
             _LOGGER.debug("FindRobot=8 failed: %s", redact_text(exc))
 
@@ -618,14 +603,14 @@ class NeakasaAPI:
                 await self._invoke_service(iot_id, ident, {})
                 return
             except APIConnectionError as exc:
-                if self._is_auth_failure_message(exc):
+                if is_expired_token(str(exc)):
                     raise
                 try:
                     _LOGGER.debug("Trying locate fallback (property): %s", ident)
                     await self.set_device_properties(iot_id, {ident: 1})
                     return
                 except APIConnectionError as prop_exc:
-                    if self._is_auth_failure_message(prop_exc):
+                    if is_expired_token(str(prop_exc)):
                         raise
                     continue
 

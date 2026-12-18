@@ -106,7 +106,7 @@ class NeakasaVacuum(CoordinatorEntity[NeakasaCoordinator], StateVacuumEntity):
         speed = snap.wind_power
         if 0 <= speed < len(self._attr_fan_speed_list):
             return self._attr_fan_speed_list[speed]
-        return self._attr_fan_speed_list[1]
+        return None
 
     async def async_start(self) -> None:
         """Start or resume cleaning."""
