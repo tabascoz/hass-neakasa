@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 from typing import TYPE_CHECKING, Any, ClassVar
 
 from homeassistant.components.vacuum import (
@@ -108,6 +109,17 @@ class NeakasaVacuum(CoordinatorEntity[NeakasaCoordinator], StateVacuumEntity):
             return self._attr_fan_speed_list[speed]
         return None
 
+    def _schedule_delayed_refresh(self, delay: float = 4.0) -> None:
+        """Schedule a coordinator refresh after the vacuum reports its new state."""
+        if self.hass is None:
+            return
+
+        async def _refresh() -> None:
+            await asyncio.sleep(delay)
+            await self.coordinator.async_request_refresh()
+
+        self.hass.async_create_task(_refresh())
+
     async def async_start(self) -> None:
         """Start or resume cleaning."""
         snap = self._snap
@@ -115,23 +127,23 @@ class NeakasaVacuum(CoordinatorEntity[NeakasaCoordinator], StateVacuumEntity):
             await self.coordinator.invoke_service(self._iot_id, "clean")
         else:
             await self.coordinator.set_property(self._iot_id, "pause_switch", 0)
-        await self.coordinator.async_request_refresh()
+        self._schedule_delayed_refresh()
 
     async def async_pause(self) -> None:
         """Pause cleaning."""
         await self.coordinator.set_property(self._iot_id, "pause_switch", 1)
-        await self.coordinator.async_request_refresh()
+        self._schedule_delayed_refresh()
 
     async def async_stop(self, **kwargs: Any) -> None:  # noqa: ARG002
         """Stop cleaning and return to base."""
         await self.coordinator.set_property(self._iot_id, "pause_switch", 1)
         await self.coordinator.invoke_service(self._iot_id, "go_home")
-        await self.coordinator.async_request_refresh()
+        self._schedule_delayed_refresh()
 
     async def async_return_to_base(self, **kwargs: Any) -> None:  # noqa: ARG002
         """Return the vacuum to its charging base."""
         await self.coordinator.invoke_service(self._iot_id, "go_home")
-        await self.coordinator.async_request_refresh()
+        self._schedule_delayed_refresh()
 
     async def async_set_fan_speed(
         self,
