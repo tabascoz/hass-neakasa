@@ -268,11 +268,20 @@
             "filter_time": {
                 "name": "Vida útil del filtro"
             },
+            "filter_life_percent": {
+                "name": "Porcentaje de vida útil del filtro"
+            },
             "main_brush_time": {
                 "name": "Vida útil del cepillo principal"
             },
+            "main_brush_life_percent": {
+                "name": "Porcentaje de vida útil del cepillo principal"
+            },
             "side_brush_time": {
                 "name": "Vida útil del cepillo lateral"
+            },
+            "side_brush_life_percent": {
+                "name": "Porcentaje de vida útil del cepillo lateral"
             },
             "mac_address": {
                 "name": "Dirección MAC"

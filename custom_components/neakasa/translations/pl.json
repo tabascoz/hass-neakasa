@@ -268,11 +268,20 @@
             "filter_time": {
                 "name": "Żywotność filtra"
             },
+            "filter_life_percent": {
+                "name": "Żywotność filtra (%)"
+            },
             "main_brush_time": {
                 "name": "Żywotność szczotki głównej"
             },
+            "main_brush_life_percent": {
+                "name": "Żywotność szczotki głównej (%)"
+            },
             "side_brush_time": {
                 "name": "Żywotność szczotki bocznej"
+            },
+            "side_brush_life_percent": {
+                "name": "Żywotność szczotki bocznej (%)"
             },
             "mac_address": {
                 "name": "Adres MAC"

@@ -378,8 +378,8 @@ async def test_platform_routing_for_robot_cleaner(hass: HomeAssistant) -> None:
     await select_setup_entry(hass, entry, added_selects.extend)
     await text_setup_entry(hass, entry, added_texts.extend)
 
-    # 1 account sensor (cloud_session_status) + 1 label + 13 vacuum sensors
-    assert len(added_sensors) == 15
+    # 1 account sensor (cloud_session_status) + 1 label + 16 vacuum sensors
+    assert len(added_sensors) == 18
     assert len(added_switches) == 2
     assert len(added_vacuums) == 1
     assert isinstance(added_vacuums[0], NeakasaVacuum)
@@ -500,3 +500,35 @@ async def test_api_client_translates_vacuum_errors() -> None:
 
     with pytest.raises(NeakasaApiClientCommunicationError):
         await client.find_me("q11-001")
+
+
+def test_consumable_life_percent_sensors() -> None:
+    from custom_components.neakasa.sensor.filter_life_percent import (
+        NeakasaFilterLifePercentSensor,
+    )
+    from custom_components.neakasa.sensor.main_brush_life_percent import (
+        NeakasaMainBrushLifePercentSensor,
+    )
+    from custom_components.neakasa.sensor.side_brush_life_percent import (
+        NeakasaSideBrushLifePercentSensor,
+    )
+
+    coord = _mock_coord(
+        _q11_snapshot(
+            filter_used_minutes=300,
+            main_brush_used_minutes=300,
+            side_brush_used_minutes=300,
+        )
+    )
+    flt = NeakasaFilterLifePercentSensor(coord, FAKE_DEVICE_INFO, "q11-001")
+    main_b = NeakasaMainBrushLifePercentSensor(coord, FAKE_DEVICE_INFO, "q11-001")
+    side_b = NeakasaSideBrushLifePercentSensor(coord, FAKE_DEVICE_INFO, "q11-001")
+
+    assert flt.native_value == 97
+    assert main_b.native_value == 99
+    assert side_b.native_value == 98
+
+    coord.device_snapshot.return_value = None
+    assert flt.native_value is None
+    assert main_b.native_value is None
+    assert side_b.native_value is None

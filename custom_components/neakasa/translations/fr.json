@@ -268,11 +268,20 @@
             "filter_time": {
                 "name": "Durée de vie du filtre"
             },
+            "filter_life_percent": {
+                "name": "Pourcentage de durée de vie du filtre"
+            },
             "main_brush_time": {
                 "name": "Durée de vie de la brosse principale"
             },
+            "main_brush_life_percent": {
+                "name": "Pourcentage de durée de vie de la brosse principale"
+            },
             "side_brush_time": {
                 "name": "Durée de vie de la brosse latérale"
+            },
+            "side_brush_life_percent": {
+                "name": "Pourcentage de durée de vie de la brosse latérale"
             },
             "mac_address": {
                 "name": "Adresse MAC"

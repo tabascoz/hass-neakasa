@@ -268,11 +268,20 @@
             "filter_time": {
                 "name": "Filterlebensdauer"
             },
+            "filter_life_percent": {
+                "name": "Filterlebensdauer (%)"
+            },
             "main_brush_time": {
                 "name": "Hauptbürsten-Lebensdauer"
             },
+            "main_brush_life_percent": {
+                "name": "Hauptbürsten-Lebensdauer (%)"
+            },
             "side_brush_time": {
                 "name": "Seitenbürsten-Lebensdauer"
+            },
+            "side_brush_life_percent": {
+                "name": "Seitenbürsten-Lebensdauer (%)"
             },
             "mac_address": {
                 "name": "MAC-Adresse"

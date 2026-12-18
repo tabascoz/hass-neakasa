@@ -268,11 +268,20 @@
             "filter_time": {
                 "name": "Filter life"
             },
+            "filter_life_percent": {
+                "name": "Filter life percentage"
+            },
             "main_brush_time": {
                 "name": "Main brush life"
             },
+            "main_brush_life_percent": {
+                "name": "Main brush life percentage"
+            },
             "side_brush_time": {
                 "name": "Side brush life"
+            },
+            "side_brush_life_percent": {
+                "name": "Side brush life percentage"
             },
             "mac_address": {
                 "name": "MAC Address"
