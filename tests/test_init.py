@@ -24,7 +24,7 @@ from custom_components.neakasa.log_redact import device_label
 
 async def test_platforms_present() -> None:
     """Verify we register all expected platforms."""
-    for platform_name in ("sensor", "binary_sensor", "switch", "button"):
+    for platform_name in ("sensor", "binary_sensor", "switch", "button", "vacuum"):
         assert any(p.value == platform_name for p in PLATFORMS), (
             f"Missing platform: {platform_name}"
         )

@@ -139,6 +139,16 @@ class NeakasaApiClient:
         async with _translate_errors():
             await self._api.sand_leveling(iot_id)
 
+    async def go_home(self, iot_id: str) -> None:
+        """Send a robot vacuum back to its charging base."""
+        async with _translate_errors():
+            await self._api.go_home(iot_id)
+
+    async def find_me(self, iot_id: str) -> None:
+        """Trigger the locate (Find Me) chime on a robot vacuum."""
+        async with _translate_errors():
+            await self._api.find_me(iot_id)
+
     async def get_records(self, device_name: str) -> Any:
         """Fetch toilet records, translating errors."""
         async with _translate_errors():
