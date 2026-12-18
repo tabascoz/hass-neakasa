@@ -249,6 +249,39 @@
                     "charging": "Ładowanie",
                     "in_use": "W użyciu"
                 }
+            },
+            "clean_area": {
+                "name": "Wyczyszczona powierzchnia"
+            },
+            "clean_time": {
+                "name": "Czas sprzątania"
+            },
+            "total_clean_areas": {
+                "name": "Łączna wyczyszczona powierzchnia"
+            },
+            "total_clean_times": {
+                "name": "Łączny czas sprzątania"
+            },
+            "sweeping_times": {
+                "name": "Liczba cykli sprzątania"
+            },
+            "filter_time": {
+                "name": "Żywotność filtra"
+            },
+            "main_brush_time": {
+                "name": "Żywotność szczotki głównej"
+            },
+            "side_brush_time": {
+                "name": "Żywotność szczotki bocznej"
+            },
+            "mac_address": {
+                "name": "Adres MAC"
+            },
+            "nickname": {
+                "name": "Nazwa własna"
+            },
+            "model": {
+                "name": "Model"
             }
         },
         "switch": {
@@ -287,6 +320,12 @@
             },
             "do_not_disturb": {
                 "name": "Nie przeszkadzać"
+            },
+            "led_switch": {
+                "name": "Przełącznik LED"
+            },
+            "quiet_mode": {
+                "name": "Tryb wyciszenia"
             }
         },
         "select": {
@@ -297,6 +336,11 @@
         "text": {
             "display_custom_message": {
                 "name": "Własna wiadomość na ekranie gotowości"
+            }
+        },
+        "vacuum": {
+            "vacuum": {
+                "name": "Odkurzacz"
             }
         }
     }
