@@ -249,39 +249,6 @@
                     "charging": "Lädt",
                     "in_use": "In Betrieb"
                 }
-            },
-            "clean_area": {
-                "name": "Gereinigte Fläche"
-            },
-            "clean_time": {
-                "name": "Reinigungszeit"
-            },
-            "total_clean_areas": {
-                "name": "Gesamte Reinigungsfläche"
-            },
-            "total_clean_times": {
-                "name": "Gesamte Reinigungszeit"
-            },
-            "sweeping_times": {
-                "name": "Reinigungszyklen"
-            },
-            "filter_time": {
-                "name": "Filterlebensdauer"
-            },
-            "main_brush_time": {
-                "name": "Hauptbürsten-Lebensdauer"
-            },
-            "side_brush_time": {
-                "name": "Seitenbürsten-Lebensdauer"
-            },
-            "mac_address": {
-                "name": "MAC-Adresse"
-            },
-            "nickname": {
-                "name": "Spitzname"
-            },
-            "model": {
-                "name": "Modell"
             }
         },
         "switch": {
@@ -320,12 +287,6 @@
             },
             "do_not_disturb": {
                 "name": "Bitte nicht stören"
-            },
-            "led_switch": {
-                "name": "LED-Schalter"
-            },
-            "quiet_mode": {
-                "name": "Leisemodus"
             }
         },
         "select": {
@@ -336,11 +297,6 @@
         "text": {
             "display_custom_message": {
                 "name": "Benutzerdefinierte Nachricht der Standby-Anzeige"
-            }
-        },
-        "vacuum": {
-            "vacuum": {
-                "name": "Staubsauger"
             }
         }
     }

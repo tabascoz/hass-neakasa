@@ -60,8 +60,6 @@ async def async_setup_entry(
                     ]
                 )
                 continue
-            if snap.category_key == "RobotCleaner":
-                continue
             entities.append(
                 NeakasaBinFullBinarySensor(coordinator, device_info, iot_id),
             )

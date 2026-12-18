@@ -24,8 +24,6 @@ from .display_standby import NeakasaDisplayStandbySwitch
 from .do_not_disturb import NeakasaDoNotDisturbSwitch
 from .feed_keep_defaults import NeakasaFeedKeepDefaultsSwitch
 from .fresh_meal_manager import NeakasaFreshMealManagerSwitch
-from .led_switch import NeakasaLedSwitch
-from .quiet_mode import NeakasaQuietModeSwitch
 from .silent_mode import NeakasaSilentModeSwitch
 from .unstoppable_cycle import NeakasaUnstoppableCycleSwitch
 from .young_cat_mode import NeakasaYoungCatModeSwitch
@@ -63,14 +61,6 @@ async def async_setup_entry(
                         NeakasaFreshMealManagerSwitch(coordinator, device_info, iot_id),
                         NeakasaDisplayStandbySwitch(coordinator, device_info, iot_id),
                         NeakasaDoNotDisturbSwitch(coordinator, device_info, iot_id),
-                    ]
-                )
-                continue
-            if snap.category_key == "RobotCleaner":
-                entities.extend(
-                    [
-                        NeakasaLedSwitch(coordinator, device_info, iot_id),
-                        NeakasaQuietModeSwitch(coordinator, device_info, iot_id),
                     ]
                 )
                 continue
