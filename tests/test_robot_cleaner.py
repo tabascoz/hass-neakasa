@@ -182,7 +182,7 @@ def test_vacuum_fan_speed() -> None:
     assert vacuum.fan_speed == "Super"
 
     coord.device_snapshot.return_value = _q11_snapshot(wind_power=99)
-    assert vacuum.fan_speed == "Standard"
+    assert vacuum.fan_speed is None
 
 
 async def test_vacuum_commands(hass: HomeAssistant) -> None:
