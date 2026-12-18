@@ -16,6 +16,7 @@ from .api_encryption import APIEncryption
 from .const import _LOGGER, CLIENT_TIMEOUT
 from .iot_gateway import AliyunIoTClient, IoTConfig, IoTResponse
 from .log_redact import device_label, redact_text
+from .token_errors import is_expired_token
 
 if TYPE_CHECKING:
     from aiohttp import ClientSession
@@ -557,6 +558,65 @@ class NeakasaAPI:
     async def sand_leveling(self, iot_id: str) -> None:
         """Trigger sand leveling."""
         await self._invoke_service(iot_id, "sandLeveling", {"bStartLeveling": 1})
+
+    async def go_home(self, iot_id: str) -> None:
+        """Send a robot vacuum back to its charging base."""
+        try:
+            _LOGGER.debug("Setting WorkMode=13 and AppState=1 for return home")
+            await self.set_device_properties(iot_id, {"WorkMode": 13, "AppState": 1})
+            return
+        except APIConnectionError as exc:
+            if is_expired_token(str(exc)):
+                raise
+            _LOGGER.debug("Combined Return Home failed: %s", redact_text(exc))
+
+        for srv in ("chargeNow", "goHome", "startCharge"):
+            try:
+                _LOGGER.debug("Trying service fallback: %s", srv)
+                await self._invoke_service(
+                    iot_id, srv, {"bStartCharge": 1} if "charge" in srv.lower() else {}
+                )
+                return
+            except APIConnectionError as exc:
+                if is_expired_token(str(exc)):
+                    raise
+                continue
+
+        raise APIConnectionError(
+            "Could not find the 'Return to Charging Base' command."
+        )
+
+    async def find_me(self, iot_id: str) -> None:
+        """Trigger the locate (Find Me) chime on a robot vacuum."""
+        try:
+            _LOGGER.debug("Locating robot using FindRobot=8")
+            await self.set_device_properties(iot_id, {"FindRobot": 8})
+            return
+        except APIConnectionError as exc:
+            if is_expired_token(str(exc)):
+                raise
+            _LOGGER.debug("FindRobot=8 failed: %s", redact_text(exc))
+
+        for ident in ("findMe", "locate"):
+            try:
+                _LOGGER.debug("Trying locate fallback (service): %s", ident)
+                await self._invoke_service(iot_id, ident, {})
+                return
+            except APIConnectionError as exc:
+                if is_expired_token(str(exc)):
+                    raise
+                try:
+                    _LOGGER.debug("Trying locate fallback (property): %s", ident)
+                    await self.set_device_properties(iot_id, {ident: 1})
+                    return
+                except APIConnectionError as prop_exc:
+                    if is_expired_token(str(prop_exc)):
+                        raise
+                    continue
+
+        raise APIConnectionError(
+            "Could not find any 'Locate' (Find Me) service or property for this device."
+        )
 
     async def invoke_service(
         self, iot_id: str, identifier: str, args: dict[str, Any]

@@ -249,6 +249,48 @@
                     "charging": "Charging",
                     "in_use": "In use"
                 }
+            },
+            "clean_area": {
+                "name": "Clean area"
+            },
+            "clean_time": {
+                "name": "Clean time"
+            },
+            "total_clean_areas": {
+                "name": "Total clean area"
+            },
+            "total_clean_times": {
+                "name": "Total clean time"
+            },
+            "sweeping_times": {
+                "name": "Sweeping times"
+            },
+            "filter_time": {
+                "name": "Filter life"
+            },
+            "filter_life_percent": {
+                "name": "Filter life percentage"
+            },
+            "main_brush_time": {
+                "name": "Main brush life"
+            },
+            "main_brush_life_percent": {
+                "name": "Main brush life percentage"
+            },
+            "side_brush_time": {
+                "name": "Side brush life"
+            },
+            "side_brush_life_percent": {
+                "name": "Side brush life percentage"
+            },
+            "mac_address": {
+                "name": "MAC Address"
+            },
+            "nickname": {
+                "name": "Nickname"
+            },
+            "model": {
+                "name": "Model"
             }
         },
         "switch": {
@@ -287,6 +329,12 @@
             },
             "do_not_disturb": {
                 "name": "Do not disturb"
+            },
+            "led_switch": {
+                "name": "LED switch"
+            },
+            "quiet_mode": {
+                "name": "Quiet mode"
             }
         },
         "select": {
@@ -297,6 +345,11 @@
         "text": {
             "display_custom_message": {
                 "name": "Standby display custom message"
+            }
+        },
+        "vacuum": {
+            "vacuum": {
+                "name": "Vacuum"
             }
         }
     }
