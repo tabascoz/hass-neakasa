@@ -8,6 +8,25 @@ the written record of the line — entries must keep matching the tags, newest f
 
 No `v1.2` was ever cut; the line goes `v1.1` → `v1.3.0`.
 
+## [1.6.0-beta1](https://github.com/tabascoz/hass-neakasa/compare/v1.5.3...v1.6.0-beta1) (2026-12-20)
+
+### v1.6.0-beta1 - new device added: Neabot Q11 robot vacuum joins the home, brighter adoption thanks to @jgmgit
+
+* **Robot Vacuum (Neabot Q11):**
+  * A Neabot Q11 on the account appears as a vacuum entity beside the litter boxes and feeders.
+  * Start, pause, stop and return-to-base work from the card, and stop parks the machine on its dock.
+  * The fan speed picks between `Quiet`, `Standard`, `Strong` and `Super`, and locate makes the machine chime.
+  * Status sensors state the current and lifetime clean area, clean time and cycle count, beside battery and Wi-Fi signal.
+  * Filter, main brush and side brush each report remaining life in hours and as a percentage of their budget.
+  * LED light and quiet mode arrive as switches, MAC address, nickname and model as diagnostic identities.
+  * Litter boxes and feeders keep exactly their own controls — a device never receives another category's entities.
+
+* **Feeder Fault Reporting:**
+  * A new `Error` sensor names the fault the feeder says it is holding — the app's "Food Jam" arrives as `food_jam` — beside the moment the machine stated it.
+  * A new `Problem` binary sensor reduces the same answer to on/off, so an automation can watch for any fault without parsing names.
+  * Both read the state report the integration already polls, so neither costs an extra cloud call.
+  * Faults are published for the feeder only; the litter box keeps a different list of codes, so nothing is shown there rather than guessed at.
+
 ## [1.5.3](https://github.com/tabascoz/hass-neakasa/compare/v1.5.2...v1.5.3) (2026-11-24)
 
 * **Cloud Resilience:**
