@@ -249,6 +249,48 @@
                     "charging": "En charge",
                     "in_use": "En cours d'utilisation"
                 }
+            },
+            "clean_area": {
+                "name": "Surface nettoyée"
+            },
+            "clean_time": {
+                "name": "Durée de nettoyage"
+            },
+            "total_clean_areas": {
+                "name": "Surface totale nettoyée"
+            },
+            "total_clean_times": {
+                "name": "Durée totale de nettoyage"
+            },
+            "sweeping_times": {
+                "name": "Nombre de cycles"
+            },
+            "filter_time": {
+                "name": "Durée de vie du filtre"
+            },
+            "filter_life_percent": {
+                "name": "Pourcentage de durée de vie du filtre"
+            },
+            "main_brush_time": {
+                "name": "Durée de vie de la brosse principale"
+            },
+            "main_brush_life_percent": {
+                "name": "Pourcentage de durée de vie de la brosse principale"
+            },
+            "side_brush_time": {
+                "name": "Durée de vie de la brosse latérale"
+            },
+            "side_brush_life_percent": {
+                "name": "Pourcentage de durée de vie de la brosse latérale"
+            },
+            "mac_address": {
+                "name": "Adresse MAC"
+            },
+            "nickname": {
+                "name": "Surnom"
+            },
+            "model": {
+                "name": "Modèle"
             }
         },
         "switch": {
@@ -287,6 +329,12 @@
             },
             "do_not_disturb": {
                 "name": "Ne pas déranger"
+            },
+            "led_switch": {
+                "name": "Interrupteur LED"
+            },
+            "quiet_mode": {
+                "name": "Mode calme"
             }
         },
         "select": {
@@ -297,6 +345,11 @@
         "text": {
             "display_custom_message": {
                 "name": "Message personnalisé d'affichage en veille"
+            }
+        },
+        "vacuum": {
+            "vacuum": {
+                "name": "Aspirateur"
             }
         }
     }

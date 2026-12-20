@@ -15,34 +15,12 @@ from .exceptions import (
     NeakasaApiClientSessionExpiredError,
 )
 from .log_redact import redact_text
+from .token_errors import is_expired_token
 
 _LOGGER = logging.getLogger(__name__)
 
 if TYPE_CHECKING:
     from collections.abc import AsyncIterator
-
-
-_EXPIRED_TOKEN_PHRASES: tuple[str, ...] = (
-    "session",
-    "expired",
-    "auth",
-    "tokeninvalid",
-    "token is abnormal",
-)
-
-
-def _is_expired_token(message: str) -> bool:
-    """
-    Return whether *message* words a rejected token or session.
-
-    The IoT gateway answers with ``request auth error`` and its session words,
-    while the account web API behind ``/catbox/record`` answers with
-    ``TokenInvalid`` followed by ``token is abnormal``. All of them mean the
-    session we signed into is gone rather than the network having failed, so
-    they must take the session-recovery path and not the communication ladder.
-    """
-    lowered = message.lower()
-    return any(phrase in lowered for phrase in _EXPIRED_TOKEN_PHRASES)
 
 
 @asynccontextmanager
@@ -52,7 +30,7 @@ async def _translate_errors() -> AsyncIterator[None]:
         yield
     except APIAuthError as err:
         message = str(err)
-        if _is_expired_token(message):
+        if is_expired_token(message):
             _LOGGER.info(
                 "Error translation: APIAuthError -> SessionExpired"
                 " (matched a token/auth phrase in: %r)",
@@ -67,7 +45,7 @@ async def _translate_errors() -> AsyncIterator[None]:
         raise NeakasaApiClientAuthenticationError(message) from err
     except APIConnectionError as err:
         message = str(err)
-        if _is_expired_token(message):
+        if is_expired_token(message):
             _LOGGER.info(
                 "Error translation: APIConnectionError -> SessionExpired"
                 " (matched a token/auth phrase in: %r)",
@@ -138,6 +116,16 @@ class NeakasaApiClient:
         """Trigger an immediate sand-leveling cycle."""
         async with _translate_errors():
             await self._api.sand_leveling(iot_id)
+
+    async def go_home(self, iot_id: str) -> None:
+        """Send a robot vacuum back to its charging base."""
+        async with _translate_errors():
+            await self._api.go_home(iot_id)
+
+    async def find_me(self, iot_id: str) -> None:
+        """Trigger the locate (Find Me) chime on a robot vacuum."""
+        async with _translate_errors():
+            await self._api.find_me(iot_id)
 
     async def get_records(self, device_name: str) -> Any:
         """Fetch toilet records, translating errors."""

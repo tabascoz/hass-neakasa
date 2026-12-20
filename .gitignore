@@ -24,3 +24,5 @@ htmlcov/
 .clinerules
 .clinerules/
 
+# ignore the intellij file
+.idea
