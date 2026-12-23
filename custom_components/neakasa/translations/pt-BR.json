@@ -59,6 +59,9 @@
     },
     "entity": {
         "button": {
+            "collect_dust": {
+                "name": "Coletar poeira agora"
+            },
             "clean": {
                 "name": "Limpar"
             },
@@ -338,6 +341,24 @@
             }
         },
         "select": {
+            "water_level": {
+                "name": "Nível de água",
+                "state": {
+                    "off": "Desligado",
+                    "low": "Baixo",
+                    "medium": "Médio",
+                    "high": "Alto"
+                }
+            },
+            "dust_frequency": {
+                "name": "Frequência de coleta de poeira",
+                "state": {
+                    "never": "Nunca",
+                    "every_clean": "A cada limpeza",
+                    "every_2_cleans": "A cada 2 limpezas",
+                    "every_3_cleans": "A cada 3 limpezas"
+                }
+            },
             "display_standby_kind": {
                 "name": "Tipo de tela de espera"
             }

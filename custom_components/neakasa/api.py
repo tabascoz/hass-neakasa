@@ -618,6 +618,10 @@ class NeakasaAPI:
             "Could not find any 'Locate' (Find Me) service or property for this device."
         )
 
+    async def collect_dust(self, iot_id: str) -> None:
+        """Start dust collection on the charging station."""
+        await self._invoke_service(iot_id, "StartDustCenter", {})
+
     async def invoke_service(
         self, iot_id: str, identifier: str, args: dict[str, Any]
     ) -> Any:
