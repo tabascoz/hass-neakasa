@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from homeassistant.components.select import SelectEntity
+from homeassistant.const import EntityCategory
 from homeassistant.core import callback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
@@ -23,6 +24,7 @@ class NeakasaWaterLevelSelect(CoordinatorEntity[NeakasaCoordinator], SelectEntit
     _attr_should_poll = False
     _attr_has_entity_name = True
     _attr_translation_key = "water_level"
+    _attr_entity_category = EntityCategory.CONFIG
     _attr_icon = "mdi:water"
     _attr_options = _WATER_OPTIONS
 
@@ -70,7 +72,8 @@ class NeakasaWaterLevelSelect(CoordinatorEntity[NeakasaCoordinator], SelectEntit
     async def async_select_option(self, option: str) -> None:
         """Set the water level."""
         if option not in _WATER_OPTIONS:
-            return
+            msg = f"Invalid water level option: {option}"
+            raise ValueError(msg)
         await self.coordinator.set_property(
             self._iot_id, "water_level", _WATER_OPTIONS.index(option)
         )

@@ -1017,7 +1017,7 @@ class NeakasaCoordinator(DataUpdateCoordinator[NeakasaPayload]):
             "clean": "clean_now",
             "go_home": "go_home",
             "locate": "find_me",
-            "collect_dust": "collect_dust",
+            "collect_dust": "StartDustCenter",
         },
     }
 
@@ -1362,7 +1362,7 @@ class NeakasaCoordinator(DataUpdateCoordinator[NeakasaPayload]):
             snap.default_water_ratio = ratio
 
     async def invoke_service(self, iot_id: str, service: str) -> None:
-        """Invoke a device service (clean, level, go_home, or locate)."""
+        """Invoke a device service (clean, level, go_home, locate, or collect_dust)."""
         client = await self._get_client()
         match service:
             case "clean":

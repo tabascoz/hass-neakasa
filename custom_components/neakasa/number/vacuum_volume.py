@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from homeassistant.components.number import NumberEntity, NumberMode
-from homeassistant.const import PERCENTAGE
+from homeassistant.const import PERCENTAGE, EntityCategory
 from homeassistant.core import callback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
@@ -22,6 +22,7 @@ class NeakasaVacuumVolumeNumber(CoordinatorEntity[NeakasaCoordinator], NumberEnt
     _attr_should_poll = False
     _attr_has_entity_name = True
     _attr_translation_key = "vacuum_volume"
+    _attr_entity_category = EntityCategory.CONFIG
     _attr_native_unit_of_measurement = PERCENTAGE
     _attr_native_min_value = 0
     _attr_native_max_value = 100
@@ -70,6 +71,10 @@ class NeakasaVacuumVolumeNumber(CoordinatorEntity[NeakasaCoordinator], NumberEnt
 
     async def async_set_native_value(self, value: float) -> None:
         """Set the volume level (0-100)."""
-        await self.coordinator.set_property(
-            self._iot_id, "volume", max(0, min(100, round(value)))
-        )
+        if (
+            not self._attr_native_min_value <= value <= self._attr_native_max_value
+            or value != int(value)
+        ):
+            msg = f"Invalid volume level: {value}"
+            raise ValueError(msg)
+        await self.coordinator.set_property(self._iot_id, "volume", int(value))

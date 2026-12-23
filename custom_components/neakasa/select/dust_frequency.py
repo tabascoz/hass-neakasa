@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from homeassistant.components.select import SelectEntity
+from homeassistant.const import EntityCategory
 from homeassistant.core import callback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
@@ -28,6 +29,7 @@ class NeakasaDustFrequencySelect(CoordinatorEntity[NeakasaCoordinator], SelectEn
     _attr_should_poll = False
     _attr_has_entity_name = True
     _attr_translation_key = "dust_frequency"
+    _attr_entity_category = EntityCategory.CONFIG
     _attr_icon = "mdi:delete-sweep"
     _attr_options = _DUST_FREQ_OPTIONS
 
@@ -75,7 +77,8 @@ class NeakasaDustFrequencySelect(CoordinatorEntity[NeakasaCoordinator], SelectEn
     async def async_select_option(self, option: str) -> None:
         """Set the dust collection frequency."""
         if option not in _DUST_FREQ_OPTIONS:
-            return
+            msg = f"Invalid dust frequency option: {option}"
+            raise ValueError(msg)
         await self.coordinator.set_property(
             self._iot_id, "dust_freq", _DUST_FREQ_OPTIONS.index(option)
         )
