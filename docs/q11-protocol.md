@@ -44,6 +44,10 @@ Every property is wrapped as `{"time": <ms>, "value": …}`.
 | Key / Service | Payload | Notes |
 |---|---|---|
 | `WindPower` `[this unit]` | int (`0..3`) | Fan speed index (`Quiet`, `Standard`, `Strong`, `Super`) — all 4 modes verified working on live Q11 |
+| `Water` `[this unit]` | int (`0..3`) | Mopping water level (`0` Off, `1` Low, `2` Medium, `3` High) |
+| `DustFreq` `[this unit]` | int (`0..3`) | Dust collection frequency (`0` Never, `1` Every clean, `2` Every 2 cleans, `3` Every 3 cleans) |
+| `StartDustCenter` `[this unit]` | `{}` | Service `/thing/service/invoke` to trigger dust collection on the charging station |
+| `Vol` `[this unit]` | int (`0..100`) | Voice prompt volume percentage |
 | `PauseSwitch` `[this unit]` | int (`0`/`1`) | Pause / resume toggle |
 | `LedSwitch` `[this unit]` | int (`0`/`1`) | LED indicator switch |
 | `Quiet` `[this unit]` | int (`0`/`1`) | Quiet / DND mode |

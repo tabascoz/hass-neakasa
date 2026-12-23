@@ -16,6 +16,8 @@ if TYPE_CHECKING:
 
 from ..const import DOMAIN
 from .display_standby_kind import NeakasaDisplayStandbyKindSelect
+from .dust_frequency import NeakasaDustFrequencySelect
+from .water_level import NeakasaWaterLevelSelect
 
 
 async def async_setup_entry(
@@ -36,7 +38,7 @@ async def async_setup_entry(
             if iot_id in _seen_iot_ids:
                 continue
             _seen_iot_ids.add(iot_id)
-            if snap.category_key != "petFeeder":
+            if snap.category_key not in ("petFeeder", "RobotCleaner"):
                 continue
             device_info = DeviceInfo(
                 name=snap.display_name,
@@ -44,6 +46,14 @@ async def async_setup_entry(
                 manufacturer="Neakasa",
                 identifiers={(DOMAIN, iot_id)},
             )
+            if snap.category_key == "RobotCleaner":
+                entities.extend(
+                    [
+                        NeakasaWaterLevelSelect(coordinator, device_info, iot_id),
+                        NeakasaDustFrequencySelect(coordinator, device_info, iot_id),
+                    ]
+                )
+                continue
             entities.append(
                 NeakasaDisplayStandbyKindSelect(coordinator, device_info, iot_id)
             )

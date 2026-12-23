@@ -127,6 +127,11 @@ class NeakasaApiClient:
         async with _translate_errors():
             await self._api.find_me(iot_id)
 
+    async def collect_dust(self, iot_id: str) -> None:
+        """Start dust collection on the charging station."""
+        async with _translate_errors():
+            await self._api.collect_dust(iot_id)
+
     async def get_records(self, device_name: str) -> Any:
         """Fetch toilet records, translating errors."""
         async with _translate_errors():
