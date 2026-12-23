@@ -271,6 +271,7 @@ class NeakasaDeviceSnapshot:
     wind_power: int = 1
     water_level: int | None = None
     dust_freq: int | None = None
+    volume: int | None = None
     clean_area: float | None = None
     clean_time_minutes: int | None = None
     total_clean_area: float | None = None
@@ -889,6 +890,7 @@ def _build_robot_cleaner_snapshot(
         wind_power=_to_int(_property_value(devicedata, "WindPower"), 1),
         water_level=_optional_int(_property_value(devicedata, "Water")),
         dust_freq=_optional_int(_property_value(devicedata, "DustFreq")),
+        volume=_optional_int(_property_value(devicedata, "Vol")),
         clean_area=_optional_number(_property_value(devicedata, "CleanAreas")),
         clean_time_minutes=_optional_minutes(
             _property_value(devicedata, "CleanRunTime")
@@ -941,6 +943,7 @@ class NeakasaCoordinator(DataUpdateCoordinator[NeakasaPayload]):
         "wind_power": "WindPower",
         "water_level": "Water",
         "dust_freq": "DustFreq",
+        "volume": "Vol",
         "led_switch": "LedSwitch",
         "quiet_mode": "Quiet",
     }

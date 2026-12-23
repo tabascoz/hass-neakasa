@@ -91,6 +91,9 @@
             }
         },
         "number": {
+            "vacuum_volume": {
+                "name": "Lautstärke"
+            },
             "food_grams": {
                 "name": "Futtermenge"
             },

@@ -91,6 +91,9 @@
             }
         },
         "number": {
+            "vacuum_volume": {
+                "name": "Głośność"
+            },
             "food_grams": {
                 "name": "Ilość karmy"
             },

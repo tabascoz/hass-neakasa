@@ -386,7 +386,7 @@ async def test_platform_routing_for_robot_cleaner(hass: HomeAssistant) -> None:
     assert isinstance(added_vacuums[0], NeakasaVacuum)
     assert added_binary == []
     assert len(added_buttons) == 2
-    assert added_numbers == []
+    assert len(added_numbers) == 1
     assert len(added_selects) == 2
     assert added_texts == []
 
@@ -556,3 +556,11 @@ async def test_dust_and_water_entities() -> None:
     assert dust.current_option == "never"
     await dust.async_select_option("every_clean")
     coord.set_property.assert_awaited_with("q11-001", "dust_freq", 1)
+
+    from custom_components.neakasa.number.vacuum_volume import NeakasaVacuumVolumeNumber
+
+    coord.device_snapshot.return_value = _q11_snapshot(volume=65)
+    vol = NeakasaVacuumVolumeNumber(coord, FAKE_DEVICE_INFO, "q11-001")
+    assert vol.native_value == 65.0
+    await vol.async_set_native_value(80.0)
+    coord.set_property.assert_awaited_with("q11-001", "volume", 80)

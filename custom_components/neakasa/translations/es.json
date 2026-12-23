@@ -91,6 +91,9 @@
             }
         },
         "number": {
+            "vacuum_volume": {
+                "name": "Volumen"
+            },
             "food_grams": {
                 "name": "Cantidad de comida"
             },
