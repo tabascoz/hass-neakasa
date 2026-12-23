@@ -59,6 +59,9 @@
     },
     "entity": {
         "button": {
+            "collect_dust": {
+                "name": "Staub jetzt absaugen"
+            },
             "clean": {
                 "name": "Reinigen"
             },
@@ -88,6 +91,9 @@
             }
         },
         "number": {
+            "vacuum_volume": {
+                "name": "Lautstärke"
+            },
             "food_grams": {
                 "name": "Futtermenge"
             },
@@ -374,6 +380,24 @@
             }
         },
         "select": {
+            "water_level": {
+                "name": "Wasserstand",
+                "state": {
+                    "off": "Aus",
+                    "low": "Niedrig",
+                    "medium": "Mittel",
+                    "high": "Hoch"
+                }
+            },
+            "dust_frequency": {
+                "name": "Staubabsaugung-Häufigkeit",
+                "state": {
+                    "never": "Nie",
+                    "every_clean": "Nach jeder Reinigung",
+                    "every_2_cleans": "Alle 2 Reinigungen",
+                    "every_3_cleans": "Alle 3 Reinigungen"
+                }
+            },
             "display_standby_kind": {
                 "name": "Art der Standby-Anzeige"
             }

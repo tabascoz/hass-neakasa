@@ -17,6 +17,7 @@ if TYPE_CHECKING:
 from ..const import DOMAIN
 from .calibrate_food_scale import NeakasaCalibrateFoodScaleButton
 from .clean import NeakasaCleanButton
+from .collect_dust import NeakasaCollectDustButton
 
 # Disabled for v1.5.0: the token debug presses were test tools only, and their
 # module, coordinator methods and tests are gone from this release. The calls
@@ -106,6 +107,9 @@ async def async_setup_entry(
                 )
                 continue
             if snap.category_key == "RobotCleaner":
+                entities.append(
+                    NeakasaCollectDustButton(coordinator, device_info, iot_id)
+                )
                 continue
             entities.extend(
                 [

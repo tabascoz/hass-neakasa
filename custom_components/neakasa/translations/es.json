@@ -59,6 +59,9 @@
     },
     "entity": {
         "button": {
+            "collect_dust": {
+                "name": "Recoger polvo ahora"
+            },
             "clean": {
                 "name": "Limpiar"
             },
@@ -88,6 +91,9 @@
             }
         },
         "number": {
+            "vacuum_volume": {
+                "name": "Volumen"
+            },
             "food_grams": {
                 "name": "Cantidad de comida"
             },
@@ -374,6 +380,24 @@
             }
         },
         "select": {
+            "water_level": {
+                "name": "Nivel de agua",
+                "state": {
+                    "off": "Apagado",
+                    "low": "Bajo",
+                    "medium": "Medio",
+                    "high": "Alto"
+                }
+            },
+            "dust_frequency": {
+                "name": "Frecuencia de recolección de polvo",
+                "state": {
+                    "never": "Nunca",
+                    "every_clean": "Cada limpieza",
+                    "every_2_cleans": "Cada 2 limpiezas",
+                    "every_3_cleans": "Cada 3 limpiezas"
+                }
+            },
             "display_standby_kind": {
                 "name": "Tipo de pantalla en reposo"
             }
