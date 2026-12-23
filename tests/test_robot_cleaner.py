@@ -564,3 +564,59 @@ async def test_dust_and_water_entities() -> None:
     assert vol.native_value == 65.0
     await vol.async_set_native_value(80.0)
     coord.set_property.assert_awaited_with("q11-001", "volume", 80)
+
+
+async def test_collect_dust_wire_path_and_edge_cases() -> None:
+    from custom_components.neakasa.api import APIConnectionError, NeakasaAPI
+    from custom_components.neakasa.number.vacuum_volume import NeakasaVacuumVolumeNumber
+    from custom_components.neakasa.select.dust_frequency import (
+        NeakasaDustFrequencySelect,
+    )
+    from custom_components.neakasa.select.water_level import NeakasaWaterLevelSelect
+
+    # 1. NeakasaAPI.collect_dust -> _invoke_service(iot_id, "StartDustCenter", {})
+    api = NeakasaAPI(MagicMock())
+    api._invoke_service = AsyncMock()  # type: ignore[method-assign]
+    await api.collect_dust("q11-001")
+    api._invoke_service.assert_awaited_once_with("q11-001", "StartDustCenter", {})
+
+    # 2. NeakasaApiClient.collect_dust translates errors
+    raw = MagicMock()
+    raw.collect_dust = AsyncMock(side_effect=APIConnectionError("network down"))
+    client = NeakasaApiClient(raw)
+    with pytest.raises(NeakasaApiClientCommunicationError):
+        await client.collect_dust("q11-001")
+
+    # 3. Coordinator dispatch & property mappings
+    assert (
+        NeakasaCoordinator._SERVICE_DISPATCH["RobotCleaner"]["collect_dust"]
+        == "StartDustCenter"
+    )
+    assert NeakasaCoordinator._SNAP_TO_WIRE["water_level"] == "Water"
+    assert NeakasaCoordinator._SNAP_TO_WIRE["dust_freq"] == "DustFreq"
+    assert NeakasaCoordinator._SNAP_TO_WIRE["volume"] == "Vol"
+
+    # 4. Invalid select options, missing snapshots, and volume bounds
+    coord = _mock_coord(None)
+    water = NeakasaWaterLevelSelect(coord, FAKE_DEVICE_INFO, "q11-001")
+    dust = NeakasaDustFrequencySelect(coord, FAKE_DEVICE_INFO, "q11-001")
+    vol = NeakasaVacuumVolumeNumber(coord, FAKE_DEVICE_INFO, "q11-001")
+
+    assert water.current_option is None
+    assert dust.current_option is None
+    assert vol.native_value is None
+
+    with pytest.raises(ValueError, match="Invalid water level"):
+        await water.async_select_option("invalid")
+
+    with pytest.raises(ValueError, match="Invalid dust frequency"):
+        await dust.async_select_option("invalid")
+
+    with pytest.raises(ValueError, match="Invalid volume"):
+        await vol.async_set_native_value(101.0)
+
+    with pytest.raises(ValueError, match="Invalid volume"):
+        await vol.async_set_native_value(-1.0)
+
+    with pytest.raises(ValueError, match="Invalid volume"):
+        await vol.async_set_native_value(50.5)
