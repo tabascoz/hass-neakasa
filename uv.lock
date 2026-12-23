@@ -2916,7 +2916,7 @@ wheels = [
 
 [[package]]
 name = "hass-neakasa"
-version = "1.5.3"
+version = "1.6.0b2"
 source = { virtual = "." }
 
 [package.dev-dependencies]

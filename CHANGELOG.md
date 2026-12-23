@@ -8,6 +8,17 @@ the written record of the line — entries must keep matching the tags, newest f
 
 No `v1.2` was ever cut; the line goes `v1.1` → `v1.3.0`.
 
+## [1.6.0-beta2](https://github.com/tabascoz/hass-neakasa/compare/v1.6.0-beta1...v1.6.0-beta2) (2026-12-23)
+
+### v1.6.0-beta2 - Q11 gains dust collection, water level, dust frequency and voice volume, thanks to @jgmGit
+
+* **Robot Vacuum (Neabot Q11):**
+  * A `Collect dust now` button empties the dock's dust centre on demand.
+  * A `Water level` selector sets mopping to `Off`, `Low`, `Medium` or `High`.
+  * A `Dust collection frequency` selector picks auto-empty at `Never`, `Every clean`, `Every 2 cleans` or `Every 3 cleans`.
+  * A `Volume` slider sets the voice prompt level from 0 to 100 percent.
+  * The new controls are published for the robot only, and each rejects a value outside what the machine states rather than writing it silently.
+
 ## [1.6.0-beta1](https://github.com/tabascoz/hass-neakasa/compare/v1.5.3...v1.6.0-beta1) (2026-12-20)
 
 ### v1.6.0-beta1 - new device added: Neabot Q11 robot vacuum joins the home, brighter adoption thanks to @jgmgit
