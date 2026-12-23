@@ -269,6 +269,9 @@ class NeakasaDeviceSnapshot:
     work_mode: int | None = None
     pause_switch: bool = False
     wind_power: int = 1
+    water_level: int | None = None
+    dust_freq: int | None = None
+    volume: int | None = None
     clean_area: float | None = None
     clean_time_minutes: int | None = None
     total_clean_area: float | None = None
@@ -885,6 +888,9 @@ def _build_robot_cleaner_snapshot(
         work_mode=_optional_int(_property_value(devicedata, "WorkMode")),
         pause_switch=_to_int(_property_value(devicedata, "PauseSwitch", 0)) == 1,
         wind_power=_to_int(_property_value(devicedata, "WindPower"), 1),
+        water_level=_optional_int(_property_value(devicedata, "Water")),
+        dust_freq=_optional_int(_property_value(devicedata, "DustFreq")),
+        volume=_optional_int(_property_value(devicedata, "Vol")),
         clean_area=_optional_number(_property_value(devicedata, "CleanAreas")),
         clean_time_minutes=_optional_minutes(
             _property_value(devicedata, "CleanRunTime")
@@ -935,6 +941,9 @@ class NeakasaCoordinator(DataUpdateCoordinator[NeakasaPayload]):
         "dnd_cfg": "DND_Mode",
         "pause_switch": "PauseSwitch",
         "wind_power": "WindPower",
+        "water_level": "Water",
+        "dust_freq": "DustFreq",
+        "volume": "Vol",
         "led_switch": "LedSwitch",
         "quiet_mode": "Quiet",
     }
@@ -1008,6 +1017,7 @@ class NeakasaCoordinator(DataUpdateCoordinator[NeakasaPayload]):
             "clean": "clean_now",
             "go_home": "go_home",
             "locate": "find_me",
+            "collect_dust": "collect_dust",
         },
     }
 
@@ -1363,6 +1373,8 @@ class NeakasaCoordinator(DataUpdateCoordinator[NeakasaPayload]):
                 await client.go_home(iot_id)
             case "locate":
                 await client.find_me(iot_id)
+            case "collect_dust":
+                await client.collect_dust(iot_id)
             case _:
                 msg = f"Unknown service: {service}"
                 raise ValueError(msg)

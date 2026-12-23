@@ -19,6 +19,7 @@ from .desiccant_days import NeakasaDesiccantDaysNumber
 from .feed_sound_volume import NeakasaFeedSoundVolumeNumber
 from .food_grams import NeakasaFoodGramsNumber
 from .rehydration_minutes import NeakasaRehydrationMinutesNumber
+from .vacuum_volume import NeakasaVacuumVolumeNumber
 from .water_ratio import NeakasaWaterRatioNumber
 
 
@@ -40,7 +41,7 @@ async def async_setup_entry(
             if iot_id in _seen_iot_ids:
                 continue
             _seen_iot_ids.add(iot_id)
-            if snap.category_key != "petFeeder":
+            if snap.category_key not in ("petFeeder", "RobotCleaner"):
                 continue
             device_info = DeviceInfo(
                 name=snap.display_name,
@@ -48,6 +49,11 @@ async def async_setup_entry(
                 manufacturer="Neakasa",
                 identifiers={(DOMAIN, iot_id)},
             )
+            if snap.category_key == "RobotCleaner":
+                entities.append(
+                    NeakasaVacuumVolumeNumber(coordinator, device_info, iot_id)
+                )
+                continue
             entities.extend(
                 [
                     NeakasaFoodGramsNumber(coordinator, device_info, iot_id),

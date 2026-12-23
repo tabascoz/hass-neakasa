@@ -59,6 +59,9 @@
     },
     "entity": {
         "button": {
+            "collect_dust": {
+                "name": "Opróżnij kurz teraz"
+            },
             "clean": {
                 "name": "Wyczyść"
             },
@@ -88,6 +91,9 @@
             }
         },
         "number": {
+            "vacuum_volume": {
+                "name": "Głośność"
+            },
             "food_grams": {
                 "name": "Ilość karmy"
             },
@@ -338,6 +344,24 @@
             }
         },
         "select": {
+            "water_level": {
+                "name": "Poziom wody",
+                "state": {
+                    "off": "Wyłączony",
+                    "low": "Niski",
+                    "medium": "Średni",
+                    "high": "Wysoki"
+                }
+            },
+            "dust_frequency": {
+                "name": "Częstotliwość opróżniania kurzu",
+                "state": {
+                    "never": "Nigdy",
+                    "every_clean": "Po każdym sprzątaniu",
+                    "every_2_cleans": "Co 2 sprzątania",
+                    "every_3_cleans": "Co 3 sprzątania"
+                }
+            },
             "display_standby_kind": {
                 "name": "Rodzaj ekranu gotowości"
             }
